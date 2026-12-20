@@ -1,0 +1,35 @@
+backend:
+  name: github
+  repo: Osamahady/osamahady-portfolio
+  branch: main
+  base_url: https://osamahady.pages.dev
+  auth_endpoint: auth
+media_folder: assets/uploads
+public_folder: /assets/uploads
+collections:
+  - name: site
+    label: إعدادات الموقع
+    files:
+      - name: settings
+        label: النصوص والتواصل
+        file: content/settings.json
+        fields:
+          - {label: الاسم بالإنجليزي, name: name_en, widget: string}
+          - {label: الاسم بالعربي, name: name_ar, widget: string}
+          - {label: واتساب, name: whatsapp, widget: string}
+          - {label: الإيميل, name: email, widget: string}
+  - name: projects
+    label: المشاريع
+    files:
+      - name: projects
+        label: ترتيب وأسماء المشاريع
+        file: content/projects.json
+        fields:
+          - label: المشاريع
+            name: projects
+            widget: list
+            fields:
+              - {label: الاسم بالإنجليزي, name: title_en, widget: string}
+              - {label: الاسم بالعربي, name: title_ar, widget: string}
+              - {label: التصنيف, name: category, widget: select, options: [social, identity]}
+              - {label: الكافر, name: cover, widget: image, required: false}
