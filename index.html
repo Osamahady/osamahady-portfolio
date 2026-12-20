@@ -1819,6 +1819,192 @@ html[lang="ar"] .badge-role{font-size:25px;line-height:1.75;letter-spacing:0}
 @media (prefers-reduced-motion:reduce){
   .hero-img img.hero-outline,.hero-img img.hero-halftone{transition:none}
 }
+
+/* ---------- professional mobile layout (≤900px, tuned at 360/390/430) ----------
+   One deliberate phone composition instead of the desktop layout squeezed:
+   a real menu in the header, the portrait card pulled up right under the
+   role line, every sticker kept inside the screen, equal stat tiles, and
+   44px+ touch targets throughout. Desktop rules above are untouched. */
+.menu-btn,.mobile-nav{display:none}
+@media (max-width:900px){
+  html{scroll-padding-top:84px}
+  .bar{background:rgba(8,16,31,.9)}
+  .bar-in{gap:10px;padding:8px 0}
+  .logo{gap:8px;font-size:15px;white-space:nowrap}
+  .logo .oh{height:26px}
+  .lang{margin-inline-start:auto;flex:none}
+  .lang button{min-height:40px;padding:7px 13px}
+  .menu-btn{display:grid;place-content:center;gap:5px;width:46px;height:46px;flex:none;
+    background:var(--lime);border:2.5px solid var(--ink);border-radius:13px;
+    box-shadow:3px 3px 0 rgba(0,0,0,.45);padding:0}
+  .menu-btn span{display:block;width:20px;height:2.5px;background:var(--ink);border-radius:2px;
+    transition:transform .25s,opacity .25s}
+  .bar.menu-open .menu-btn span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+  .bar.menu-open .menu-btn span:nth-child(2){opacity:0}
+  .bar.menu-open .menu-btn span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+  .mobile-nav{display:none;flex-direction:column;gap:4px;
+    width:min(1240px,100% - 32px);margin:0 auto;padding:6px 0 16px}
+  .bar.menu-open .mobile-nav{display:flex}
+  .mobile-nav a{display:flex;align-items:center;min-height:52px;padding:10px 16px;
+    background:rgba(247,248,242,.06);border:1.5px solid var(--line);border-radius:14px;
+    font-weight:800;font-size:16.5px;color:var(--white)}
+  .mobile-nav a:active{background:rgba(218,255,121,.16)}
+  .mobile-nav a.mobile-nav-cta{justify-content:center;background:var(--lime);color:var(--ink);
+    border:2.5px solid var(--ink);box-shadow:4px 4px 0 rgba(0,0,0,.45);margin-top:6px}
+  html[lang="ar"] .mobile-nav a{line-height:1.8}
+
+  /* hero: name → role → portrait → actions, no long scroll to the photo */
+  .hero{padding-top:96px}
+  .hero-grid{display:flex;flex-direction:column;gap:0;padding-bottom:52px}
+  .hero-copy{display:contents}
+  .hero-copy .kicker{order:1;align-self:flex-start;font-size:12.5px;padding:7px 13px}
+  .hero-copy .formal-name{order:2}
+  .hero-copy .role{order:3}
+  .hero-img{order:4}
+  .hero-copy .sub{order:5}
+  .hero-copy .hero-cta{order:6}
+  .hero-copy .hero-stats{order:7}
+  .hero-copy .folder-wrap{order:8}
+  .formal-name{margin-top:20px;font-size:clamp(46px,13.5vw,60px)}
+  html[lang="ar"] .formal-name{font-size:clamp(48px,14vw,62px);line-height:1.45}
+  .role{font-size:20px;line-height:1.62;margin-top:12px}
+  html[lang="ar"] .role{line-height:1.95}
+  .sub{font-size:15.5px;line-height:1.88;margin-top:22px}
+  html[lang="ar"] .sub{line-height:2.05}
+  .hero-img{width:min(342px,94%);margin:30px auto 36px}
+  .hero-img figure{transform:rotate(1.6deg);padding:10px 10px 40px}
+  .hero-img figure::before{width:96px;height:26px;top:-12px}
+  .sticker{font-size:13px;padding:8px 14px;white-space:nowrap}
+  .hero-img .sticker.s1{top:-15px;inset-inline-start:2px}
+  .sticker.s2{bottom:16px;inset-inline-end:2px}
+  .oh-sticker{width:72px;height:50px;top:-20px;inset-inline-end:6px;border-radius:16px;padding:6px 10px}
+  .oh-sticker img{width:52px;height:20px}
+  .sig-card{bottom:-17px;inset-inline-start:2px;padding:12px 13px 8px}
+  .sig-card img{width:86px}
+  .deco-star-a{width:36px;height:36px;top:-26px;inset-inline-start:0}
+  .deco-cursor{width:30px;height:30px;inset-inline-end:0;bottom:64px}
+  .hero-rings{width:220px;height:220px;top:-46px;inset-inline-end:-70px}
+  .hero-cta{gap:10px;margin-top:24px}
+  .hero-cta .btn{flex:1 1 0;justify-content:center;min-height:56px;
+    padding:14px 10px;font-size:15px;text-align:center}
+  .hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:26px}
+  .stat{padding:13px 15px}
+  .stat b{font-size:19px}
+  .stat span{font-size:12.5px;line-height:1.55}
+  .stat:nth-child(3){grid-column:1/-1;text-align:center}
+  .folder-wrap{margin-top:28px;gap:14px;max-width:none}
+  .folder{width:154px;height:120px;margin-inline-end:4px}
+  .folder-note{flex:1;min-width:0}
+  .folder-note b{font-size:16.5px}
+  .folder-note span{font-size:13.5px;line-height:1.75}
+  .marquee{padding:10px 0}
+  .marquee-track{font-size:15px}
+
+  /* sections */
+  section{padding:58px 0}
+  .sec-head{margin-bottom:28px;gap:12px}
+  .sec-head h2{font-size:clamp(32px,9.5vw,44px)}
+  .sec-head p{font-size:15px;line-height:1.85}
+  .svc{gap:16px}
+  .svc-btn{gap:14px;padding:20px 18px;font-size:20px;min-height:64px}
+  .svc-btn .num{font-size:13px;padding:4px 10px}
+  .svc-btn .plus{font-size:26px}
+  .svc-body-in{padding:0 18px 24px;gap:18px}
+  .svc-body p{font-size:15px;line-height:1.9}
+  .svc-link{color:var(--royal);min-height:44px;display:inline-flex;align-items:center}
+  .tags span{padding:8px 13px}
+  .work-sec{padding-top:92px}
+  .filters{gap:8px;margin-bottom:26px}
+  .filters button{min-height:47px;padding:11px 18px;font-size:13.5px}
+  .grid{gap:22px}
+  .card{padding:10px 10px 4px}
+  .cover .chip{top:12px;inset-inline-start:12px;font-size:11.5px;padding:6px 11px}
+  .card-meta{padding:16px 8px 18px}
+  .card-meta h3{font-size:19px}
+  .card-meta p{font-size:14.5px;line-height:1.78}
+  .card-meta .where{margin-top:12px}
+  .steps{grid-template-columns:1fr 1fr;gap:12px}
+  .step{padding:30px 16px 18px}
+  .step b{font-size:26px}
+  .step h3{font-size:16.5px;margin:12px 0 7px}
+  .step p{font-size:13.5px;line-height:1.8}
+  .about{gap:38px;margin-top:58px}
+  .about h2{font-size:clamp(28px,8.5vw,38px)}
+  .about p{font-size:15.5px;line-height:1.95}
+  .sig-lime{width:152px;margin-top:18px}
+  .about-wrap{width:min(430px,100%);margin-bottom:8px}
+
+  /* about collage: pieces tucked to the edges, face kept clear */
+  .about-stage{height:min(648px,184vw)}
+  .bd-person-wrap.board-person{width:min(90%,338px);left:50%}
+  .bd-sticky-a{top:8px;inset-inline-start:2px;width:37%}
+  .bd-sticky-a .bd-in{font-size:13px;padding:12px 11px;line-height:1.6}
+  .bd-sticky-b{top:172px;inset-inline-start:2px}
+  .bd-note{top:4px;inset-inline-end:2px;width:40%}
+  .bd-note .bd-in{padding:21px 10px 8px}
+  .bd-note h3{font-size:13px}
+  .bd-note li{height:31px;font-size:11.5px;gap:6px}
+  .bd-note .tic{width:21px;height:21px}
+  .bd-pol{bottom:8px;inset-inline-start:2px;width:30%}
+  .bd-chat{bottom:10px;inset-inline-end:2px;width:42%}
+  .bubble{font-size:11.5px;padding:8px 11px}
+  .board-stamp{width:48px;height:48px;top:238px;inset-inline-end:4px}
+  .bd-star-a{top:112px;inset-inline-start:41%;width:24px;height:24px}
+  .about-rings{width:200px;height:200px;bottom:-46px;inset-inline-start:-56px}
+
+  /* contact + footer */
+  .contact{padding:96px 0 54px}
+  .contact h2{font-size:clamp(44px,13vw,60px)}
+  .contact p{font-size:16px;margin:16px auto 28px}
+  .contact .btn-ink{display:flex;justify-content:center;width:100%;min-height:60px;
+    align-items:center;font-size:16px;padding:16px 14px}
+  .sig-ink{width:162px;margin-top:26px}
+  .socials{gap:10px;margin-top:30px}
+  .socials a{display:inline-flex;align-items:center;min-height:50px;padding:12px 19px;font-size:14px}
+  .contact-rings-a{width:200px;height:200px;top:-80px;inset-inline-start:-70px}
+  .contact-rings-b{width:220px;height:220px;bottom:-110px;inset-inline-end:-70px}
+  footer{padding:0 16px calc(30px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .foot-nav{gap:2px 14px;margin-bottom:10px}
+  .foot-nav a{display:inline-flex;align-items:center;min-height:44px;padding:8px 4px}
+
+  /* project detail */
+  #projectView{padding:98px 0 64px}
+  .pv-back{min-height:50px;padding:12px 20px}
+  .pv-chip{margin-top:26px}
+  .pv-title{font-size:clamp(30px,9vw,42px);margin-top:16px}
+  .pv-grid{gap:30px;margin-top:28px}
+  .pv-desc{padding:24px 20px 22px}
+  .pv-desc p{font-size:15.5px;line-height:1.92}
+  .pv-cover{padding:10px 10px 38px;transform:rotate(1deg)}
+  .pv-gal-h{margin-top:54px;font-size:clamp(26px,8vw,36px)}
+  .pv-gal{margin-top:26px}
+  .pv-shot{padding:9px 9px 34px;margin-bottom:26px}
+  .pv-cta{margin-top:48px;padding:34px 18px}
+  .pv-cta h2{font-size:clamp(26px,8vw,36px)}
+  .pv-cta p{font-size:15.5px}
+  .pv-cta .btn{display:flex;justify-content:center;align-items:center;width:100%;min-height:58px}
+  .pv-nav{gap:16px;margin-top:42px}
+  .pv-nav a{padding:14px;gap:14px;min-height:96px}
+  .pv-nav img{width:84px;height:64px}
+  .pv-nav b{font-size:15.5px}
+  .pv-behance{display:inline-flex;align-items:center;min-height:44px}
+}
+@media (max-width:640px){
+  .wrap{width:calc(100% - 32px)}
+}
+@media (max-width:400px){
+  .logo{font-size:14px}
+  .logo .oh{height:23px}
+  .lang button{padding:7px 11px;font-size:12.5px}
+  .menu-btn{width:44px;height:44px}
+  .folder{width:138px;height:108px}
+  .folder .f-label{font-size:10px;top:9px;inset-inline-start:9px}
+  .bd-sticky-b{top:164px}
+}
+@media (max-width:374px){
+  .steps{grid-template-columns:1fr}
+  .step{padding:28px 18px 18px}
+}
 </style>
 </head>
 <body>
@@ -1837,6 +2023,15 @@ html[lang="ar"] .badge-role{font-size:25px;line-height:1.75;letter-spacing:0}
       <button id="btnEn" class="on" type="button">EN</button>
     </div>
     <a class="cta-wa" href="https://wa.me/201274963131" target="_blank" rel="noopener" data-i="navCta">Start a project</a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="Menu / القائمة"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#services" data-i="navServices">Services</a>
+    <a href="#work" data-i="navWork">Work</a>
+    <a href="#process" data-i="navProcess">Process</a>
+    <a href="#about" data-i="navAbout">About</a>
+    <a href="#contact" data-i="navContact">Contact</a>
+    <a class="mobile-nav-cta" href="https://wa.me/201274963131" target="_blank" rel="noopener" data-i="navCta">Start a project</a>
   </div>
 </header>
 
@@ -2876,6 +3071,28 @@ var io = new IntersectionObserver(function(es){
 },{threshold:.12});
 document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
 setTimeout(function(){ document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); }); }, 1400);
+
+/* mobile menu */
+(function(){
+  var bar = document.querySelector(".bar");
+  var btn = document.getElementById("menuBtn");
+  var panel = document.getElementById("mobileNav");
+  if (!bar || !btn || !panel) return;
+  function setOpen(open){
+    bar.classList.toggle("menu-open", open);
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  btn.addEventListener("click", function(){ setOpen(!bar.classList.contains("menu-open")); });
+  panel.querySelectorAll("a").forEach(function(a){
+    a.addEventListener("click", function(){ setOpen(false); });
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape") setOpen(false);
+  });
+  window.addEventListener("resize", function(){
+    if (window.innerWidth > 900) setOpen(false);
+  });
+})();
 </script>
 </body>
 </html>
