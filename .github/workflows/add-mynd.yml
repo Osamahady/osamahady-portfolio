@@ -1,4 +1,4 @@
-name: add-mynd
+name: add-projects
 on:
   workflow_dispatch:
   push:
@@ -10,44 +10,67 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Fetch images and update projects
+      - name: Fetch Behance images and update projects
         run: |
           python3 - <<'PY'
-          import json, os, urllib.request
-          names=['d7aa11255992963.6ab03654cbf23.jpg','bc95d5255992963.6ab03654c9b7f.jpg','1d6a03255992963.6ab03654cc1ad.jpg','6e65c2255992963.6ab03654ca0d0.jpg','bef032255992963.6ab03654cc6a5.jpg','290f65255992963.6ab03654cab4d.jpg','259a63255992963.6ab03654c951f.jpg','cbcae2255992963.6ab03654cb5d3.jpg','7cab9c255992963.6ab03654cb04c.jpg','f37f3a255992963.6ab03654cc0e4.jpg']
-          os.makedirs('assets/uploads',exist_ok=True)
+          import json, os, re, urllib.request
+          H={'User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36','Referer':'https://www.behance.net/','Accept':'text/html,image/avif,image/webp,image/*'}
+          def get(url):
+              return urllib.request.urlopen(urllib.request.Request(url,headers=H),timeout=40).read()
+          def scrape(url):
+              html=get(url).decode('utf-8','ignore')
+              names=[]
+              for m in re.finditer(r'project_modules/[^/"\\ ]+/([A-Za-z0-9._-]+\.(?:jpg|png))',html):
+                  n=m.group(1)
+                  if n not in names: names.append(n)
+              print(url,'modules',names)
+              return names
           def fetch(name):
               for base in ['https://mir-cdn.behance.net/v1/rendition/project_modules','https://mir-s3-cdn-cf.behance.net/project_modules']:
                   for kind in ['fs_webp','1400','max_632_webp','fs','max_1200','disp']:
-                      url=f'{base}/{kind}/{name}'
                       try:
-                          req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36','Referer':'https://www.behance.net/','Accept':'image/avif,image/webp,image/*'})
-                          data=urllib.request.urlopen(req,timeout=30).read()
-                          if len(data)>8000:
-                              print(name,base,kind,len(data)); return data
+                          data=get(f'{base}/{kind}/{name}')
+                          if len(data)>15000:
+                              print('ok',name,kind,len(data)); return data
                       except Exception as e:
-                          print(name,kind,e)
-              return None
-          gallery=[]
-          for name in names:
-              data=fetch(name)
-              if data:
-                  out=f"mynd-campaign-{len(gallery)+1:02d}.jpg"
-                  open('assets/uploads/'+out,'wb').write(data)
-                  gallery.append({"image":"/assets/uploads/"+out})
-          print('gallery count',len(gallery))
-          assert len(gallery)>=5, len(gallery)
-          open('assets/uploads/mynd-campaign-cover.jpg','wb').write(open('assets/uploads/mynd-campaign-01.jpg','rb').read())
+                          pass
+              print('skip',name); return None
+          os.makedirs('assets/uploads',exist_ok=True)
+          def gallery(slug,names,limit):
+              out=[]
+              for name in names:
+                  if len(out)>=limit: break
+                  data=fetch(name)
+                  if data:
+                      fn=f"{slug}-{len(out)+1:02d}.jpg"
+                      open('assets/uploads/'+fn,'wb').write(data)
+                      out.append({"image":"/assets/uploads/"+fn})
+              if out:
+                  open(f'assets/uploads/{slug}-cover.jpg','wb').write(open('assets/uploads/'+out[0]['image'].split('/')[-1],'rb').read())
+              print(slug,'count',len(out))
+              return out
+          P=[]
+          g=gallery('mynd-campaign',scrape('https://www.behance.net/gallery/255992963/MYND-Beyond-the-Website-Digital-Presence-Campaign'),10)
+          P.append({"title_ar":"MYND — أبعد من مجرد موقع","title_en":"MYND — Beyond the Website","category":"social","cover":"/assets/uploads/mynd-campaign-cover.jpg","gallery":g,"desc_ar":"حملة سوشيال ميديا وإخراج فني لبراند MYND للحلول الرقمية، بتحول تكلفة ضعف الحضور الرقمي لرسائل بصرية جريئة بالتايبو العربي.","desc_en":"A social media campaign and art direction for MYND, a digital solutions brand, turning the cost of weak digital presence into bold Arabic typography and conceptual visuals.","behance":"https://www.behance.net/gallery/255992963/MYND-Beyond-the-Website-Digital-Presence-Campaign"})
+          names=scrape('https://www.behance.net/gallery/229699285/Supermarket-Social-Media-Design')+['1c4a09235036939.68cf126495bbb.png']
+          g=gallery('best-of-markets',names,14)
+          P.append({"title_ar":"بيست أوف ماركتس — سوشيال ميديا سوبر ماركت","title_en":"Best of Markets — Supermarket Social Media","category":"social","cover":"/assets/uploads/best-of-markets-cover.jpg","gallery":g,"desc_ar":"تصميمات سوشيال ميديا ترويجية بالعربي لسوبر ماركت بيست أوف ماركتس في العراق — عروض منتجات وحملات توصيل وبوستات إعلانية متجمعة في مشروع واحد.","desc_en":"Arabic promotional social media designs for Best of Markets, an Iraqi supermarket — product offers, delivery campaigns and advertising posts collected in one project.","behance":"https://www.behance.net/gallery/229699285/Supermarket-Social-Media-Design"})
+          g=gallery('egyptian-food-uae',scrape('https://www.behance.net/gallery/244662187/Food-Advertising-Social-Media-Campaign-Design'),12)
+          P.append({"title_ar":"أكل مصري في الإمارات — حملة سوشيال ميديا","title_en":"Egyptian Food in UAE — Social Media Campaign","category":"social","cover":"/assets/uploads/egyptian-food-uae-cover.jpg","gallery":g,"desc_ar":"تصميمات إعلانات أكل وحملة سوشيال ميديا لبراند أكل مصري في الإمارات، بتكوينات شهية وتصميمات ترويجية بالعربي.","desc_en":"Food advertising and social media campaign visuals for an Egyptian food brand in the UAE, with appetite-driven compositions and Arabic promotional layouts.","behance":"https://www.behance.net/gallery/244662187/Food-Advertising-Social-Media-Campaign-Design"})
+          g=gallery('alexandria-infographic',scrape('https://www.behance.net/gallery/234031775/Alexandria-City-Infographic-Information-Design'),12)
+          P.append({"title_ar":"إسكندرية — إنفوجرافيك مدينة","title_en":"Alexandria — City Infographic","category":"infographic","cover":"/assets/uploads/alexandria-infographic-cover.jpg","gallery":g,"desc_ar":"مشروع إنفوجرافيك عن مدينة إسكندرية، بيقدم معلومات المدينة برسومات وخرائط وتصميمات منظمة.","desc_en":"An infographic project about Alexandria, Egypt, presenting city information through illustrated visuals, maps and organized graphic layouts.","behance":"https://www.behance.net/gallery/234031775/Alexandria-City-Infographic-Information-Design"})
+          for x in P: assert len(x['gallery'])>=1, x['title_en']
           p=json.load(open('content/projects.json'))
-          proj={"title_ar":"MYND \u2014 \u0623\u0628\u0639\u062f \u0645\u0646 \u0645\u062c\u0631\u062f \u0645\u0648\u0642\u0639","title_en":"MYND \u2014 Beyond the Website","category":"social","cover":"/assets/uploads/mynd-campaign-cover.jpg","gallery":gallery,"desc_ar":"\u062d\u0645\u0644\u0629 \u0633\u0648\u0634\u064a\u0627\u0644 \u0645\u064a\u062f\u064a\u0627 \u0648\u0625\u062e\u0631\u0627\u062c \u0641\u0646\u064a \u0644\u0628\u0631\u0627\u0646\u062f MYND \u0644\u0644\u062d\u0644\u0648\u0644 \u0627\u0644\u0631\u0642\u0645\u064a\u0629\u060c \u0628\u062a\u062d\u0648\u0644 \u062a\u0643\u0644\u0641\u0629 \u0636\u0639\u0641 \u0627\u0644\u062d\u0636\u0648\u0631 \u0627\u0644\u0631\u0642\u0645\u064a \u0644\u0631\u0633\u0627\u0626\u0644 \u0628\u0635\u0631\u064a\u0629 \u062c\u0631\u064a\u0626\u0629 \u0628\u0627\u0644\u062a\u0627\u064a\u0628\u0648 \u0627\u0644\u0639\u0631\u0628\u064a.","desc_en":"A social media campaign and art direction for MYND, a digital solutions brand, turning the cost of weak digital presence into bold Arabic typography and conceptual visuals.","behance":"https://www.behance.net/gallery/255992963/MYND-Beyond-the-Website-Digital-Presence-Campaign"}
-          p['projects']=[x for x in p.get('projects',[]) if x.get('title_en')!=proj['title_en']]
-          p['projects'].insert(0,proj)
+          titles={x['title_en'] for x in P}
+          rest=[x for x in p.get('projects',[]) if x.get('title_en') not in titles]
+          p['projects']=P+rest
           json.dump(p,open('content/projects.json','w'),ensure_ascii=False,indent=2)
+          print([(x['title_en'],len(x['gallery'])) for x in P])
           PY
           ls -l assets/uploads
           rm .github/workflows/add-mynd.yml
           git config user.name Osamahady
           git config user.email osamahady215@gmail.com
           git add -A
-          git commit -m 'Add MYND Beyond the Website project from Behance'
+          git commit -m 'Add MYND, Best of Markets, Egyptian Food UAE and Alexandria projects from Behance'
           git push
