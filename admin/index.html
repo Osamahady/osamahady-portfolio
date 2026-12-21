@@ -1,1 +1,108 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>داشبورد أسامة هادي</title></head><body><script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script></body></html>
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>داشبورد أسامة هادي</title>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Alexandria,system-ui,sans-serif;background:#101C36;color:#FFF8E7;background-image:radial-gradient(#ffffff22 1.5px,transparent 1.5px);background-size:26px 26px}
+.wrap{max-width:1080px;margin:auto;padding:28px 18px 60px}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.logo{background:#DAFF79;color:#101C36;font-weight:900;padding:10px 18px;border-radius:14px;transform:rotate(-2deg);font-size:22px}
+h1{font-size:clamp(30px,5vw,52px);margin:18px 0 6px}.sub{color:#C9D4F2;margin:0 0 24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:#FFF8E7;color:#101C36;border-radius:20px;padding:20px;box-shadow:6px 6px 0 #DAFF79}
+.card:nth-child(even){transform:rotate(.6deg)}.card h3{margin:0 0 8px}.card p{color:#445;margin:0 0 14px;line-height:1.8}
+.btn{display:inline-block;background:#101C36;color:#DAFF79;border:0;border-radius:999px;padding:12px 20px;font:inherit;font-weight:900;cursor:pointer;text-decoration:none}
+.btn.lime{background:#DAFF79;color:#101C36}.btn:disabled{opacity:.5}
+section{margin-top:34px}h2{font-size:30px}
+form{background:#FFF8E7;color:#101C36;border-radius:24px;padding:24px;box-shadow:8px 8px 0 #DAFF79;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+label{font-weight:700;display:block}input,select,textarea{width:100%;margin-top:7px;padding:13px;border:2px solid #101C36;border-radius:13px;font:inherit;background:white}
+.full{grid-column:1/-1}.hint{font-size:13px;color:#556;font-weight:400}
+#status{white-space:pre-wrap;line-height:1.9;margin-top:16px;font-weight:700}
+.proj{background:#FFF8E7;color:#101C36;border-radius:18px;padding:16px;display:flex;gap:14px;align-items:center}
+.proj img{width:92px;height:70px;object-fit:cover;border-radius:12px}.proj button{margin-inline-start:auto;background:#ffe1e1;border:0;border-radius:999px;padding:9px 14px;font:inherit;cursor:pointer}
+@media(max-width:700px){form{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<header><div class="logo">OH</div><a class="btn lime" href="/" target="_blank">شوف الموقع ↗</a></header>
+<h1>داشبورد أسامة هادي</h1><p class="sub">الإحصائيات ورفع المشاريع من مكان واحد، بسيطة ومرتبة زي الموقع.</p>
+
+<section><h2>📊 الإحصائيات</h2><div class="grid">
+<div class="card"><h3>الزوار والمصادر</h3><p>كام من فيسبوك وإنستجرام وجوجل ومباشر وBehance، والدول والأجهزة.</p><a class="btn" target="_blank" href="https://analytics.google.com/analytics/web/">افتح Google Analytics ↗</a></div>
+<div class="card"><h3>ظهورك في بحث جوجل</h3><p>ظهرت كام مرة، بأنهي كلمات، وكام واحد دوس على موقعك.</p><a class="btn" target="_blank" href="https://search.google.com/search-console?resource_id=https%3A%2F%2Fosamahady.pages.dev%2F">افتح Search Console ↗</a></div>
+<div class="card"><h3>زيارات الموقع</h3><p>عدد الزيارات والمشاهدات والدول بشكل سريع من Cloudflare.</p><a class="btn" target="_blank" href="https://dash.cloudflare.com/">افتح Cloudflare ↗</a></div>
+<div class="card"><h3>شيت التجميع</h3><p>الأرقام المهمة وروابط التتبع لكل منصة في شيت واحد.</p><a class="btn" target="_blank" href="https://docs.google.com/spreadsheets/d/1tgAFmKURhXoDnp68mn1O_g254MvxzzVHHTJIWb9MbPA/edit">افتح الشيت ↗</a></div>
+</div></section>
+
+<section><h2>🚀 ارفع مشروع جديد</h2>
+<p id="loginBox"><button class="btn lime" id="login">تسجيل الدخول بـ GitHub</button> <span class="hint" style="color:#C9D4F2">من غير باسورد جديد، بحسابك المسجل بالجيميل.</span></p>
+<form id="form" hidden>
+<label>اسم المشروع بالعربي<input required name="title_ar" placeholder="مثال: حملة مطعم ..."></label>
+<label>اسم المشروع بالإنجليزي<input required name="title_en" placeholder="Restaurant Campaign"></label>
+<label>التصنيف<select name="category"><option value="social">سوشيال ميديا</option><option value="identity">هوية ولوجو</option><option value="infographic">إنفوجرافيك</option></select></label>
+<label>صورة الكافر<input required type="file" name="cover" accept="image/*"></label>
+<label class="full">صور المشروع من الداخل <span class="hint">(اختار كذا صورة مرة واحدة)</span><input type="file" name="gallery" accept="image/*" multiple></label>
+<label>وصف قصير بالعربي<textarea name="desc_ar" rows="3"></textarea></label>
+<label>وصف قصير بالإنجليزي<textarea name="desc_en" rows="3"></textarea></label>
+<label class="full">لينك Behance (اختياري)<input name="behance" placeholder="https://www.behance.net/gallery/..."></label>
+<div class="full"><button class="btn" id="submit">انشر المشروع على الموقع</button><div id="status"></div></div>
+</form></section>
+
+<section><h2>مشاريع رفعتها من الداشبورد</h2><div class="grid" id="list"><p>سجل دخول عشان تشوفها وتديرها.</p></div></section>
+</div>
+<script>
+const REPO='Osamahady/osamahady-portfolio';
+let token=sessionStorage.getItem('oh_token')||'';
+const $=s=>document.querySelector(s);
+function status(t){$('#status').textContent=t}
+window.addEventListener('message',e=>{
+ if(e.data==='authorizing:github'){e.source.postMessage('authorizing:github',e.origin);return}
+ if(typeof e.data==='string'&&e.data.startsWith('authorization:github:success:')){
+  try{token=JSON.parse(e.data.split('success:')[1]).token;sessionStorage.setItem('oh_token',token);show()}catch(err){}
+ }});
+$('#login').onclick=()=>window.open('/auth','oh-login','width=700,height=800');
+async function api(path,opts={}){const r=await fetch('https://api.github.com/repos/'+REPO+path,{...opts,headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','Content-Type':'application/json',...(opts.headers||{})}});if(!r.ok)throw new Error(await r.text());return r.json()}
+const b64buf=buf=>{let s='';const b=new Uint8Array(buf);for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(s)};
+const b64str=s=>btoa(unescape(encodeURIComponent(s)));
+async function upload(file){
+ const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg';
+ const name=Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.'+ext;
+ const path='assets/uploads/'+name;
+ await api('/contents/'+path,{method:'PUT',body:JSON.stringify({message:'Upload project image '+name,content:b64buf(await file.arrayBuffer()),branch:'main'})});
+ return '/'+path;
+}
+async function getProjects(){
+ const f=await api('/contents/content/projects.json?ref=main');
+ const data=JSON.parse(decodeURIComponent(escape(atob(f.content.replace(/\n/g,'')))));
+ return {data,sha:f.sha};
+}
+async function saveProjects(data,sha,msg){
+ await api('/contents/content/projects.json',{method:'PUT',body:JSON.stringify({message:msg,content:b64str(JSON.stringify(data,null,2)),sha,branch:'main'})});
+}
+async function render(){
+ const {data,sha}=await getProjects();const list=$('#list');list.innerHTML='';
+ if(!data.projects.length){list.innerHTML='<p>لسه ما رفعتش مشاريع من الداشبورد.</p>';return}
+ data.projects.forEach((p,i)=>{
+  const d=document.createElement('div');d.className='proj';
+  d.innerHTML='<img src="'+p.cover+'"><div><b></b><br><small></small></div>';
+  d.querySelector('b').textContent=p.title_ar||p.title_en;d.querySelector('small').textContent=p.category;
+  const del=document.createElement('button');del.textContent='حذف';
+  del.onclick=async()=>{if(!confirm('تحذف المشروع ده من الموقع؟'))return;const cur=await getProjects();cur.data.projects.splice(i,1);await saveProjects(cur.data,cur.sha,'Remove dashboard project');render()};
+  d.appendChild(del);list.appendChild(d);
+ });
+}
+function show(){$('#loginBox').hidden=true;$('#form').hidden=false;render().catch(e=>status('حصلت مشكلة في تحميل المشاريع: '+e.message))}
+if(token)show();
+$('#form').onsubmit=async e=>{
+ e.preventDefault();const btn=$('#submit');btn.disabled=true;
+ try{
+  const fd=new FormData(e.target);status('برفع الكافر...');
+  const cover=await upload(fd.get('cover'));
+  const gallery=[];const files=fd.getAll('gallery').filter(f=>f.size);
+  for(let i=0;i<files.length;i++){status('برفع صورة '+(i+1)+' من '+files.length+'...');gallery.push({image:await upload(files[i])})}
+  status('بنشر المشروع...');
+  const {data,sha}=await getProjects();
+  data.projects.unshift({title_ar:fd.get('title_ar'),title_en:fd.get('title_en'),category:fd.get('category'),cover,gallery,desc_ar:fd.get('desc_ar'),desc_en:fd.get('desc_en'),behance:fd.get('behance')});
+  await saveProjects(data,sha,'Add project: '+fd.get('title_en'));
+  status('✅ اتنشر! هيظهر في الموقع بعد حوالي دقيقة.');e.target.reset();render();
+ }catch(err){status('❌ حصلت مشكلة: '+err.message)}
+ btn.disabled=false;
+};
+</script></body></html>
