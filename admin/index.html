@@ -20,7 +20,12 @@ label{font-weight:700;display:block}input,select,textarea{width:100%;margin-top:
 .proj{background:#FFF8E7;color:#101C36;border-radius:18px;padding:16px;display:flex;gap:14px;align-items:center}
 .proj img{width:92px;height:70px;object-fit:cover;border-radius:12px}.proj button{margin-inline-start:auto;background:#ffe1e1;border:0;border-radius:999px;padding:9px 14px;font:inherit;cursor:pointer}
 @media(max-width:700px){form{grid-template-columns:1fr}}
-</style></head><body><div class="wrap">
+</style></head><body><div class="wrap" id="gate" style="text-align:center;padding-top:18vh">
+<div class="logo" style="display:inline-block">OH</div>
+<h1>داشبورد أسامة هادي</h1><p class="sub">الصفحة دي خاصة بصاحب الموقع بس.</p>
+<button class="btn lime" id="login">تسجيل الدخول بـ GitHub</button>
+<p id="gateMsg" style="color:#C9D4F2"></p></div>
+<div class="wrap" id="app" hidden>
 <header><div class="logo">OH</div><a class="btn lime" href="/" target="_blank">شوف الموقع ↗</a></header>
 <h1>داشبورد أسامة هادي</h1><p class="sub">الإحصائيات ورفع المشاريع من مكان واحد، بسيطة ومرتبة زي الموقع.</p>
 
@@ -32,8 +37,7 @@ label{font-weight:700;display:block}input,select,textarea{width:100%;margin-top:
 </div></section>
 
 <section><h2>🚀 ارفع مشروع جديد</h2>
-<p id="loginBox"><button class="btn lime" id="login">تسجيل الدخول بـ GitHub</button> <span class="hint" style="color:#C9D4F2">من غير باسورد جديد، بحسابك المسجل بالجيميل.</span></p>
-<form id="form" hidden>
+<form id="form">
 <label>اسم المشروع بالعربي<input required name="title_ar" placeholder="مثال: حملة مطعم ..."></label>
 <label>اسم المشروع بالإنجليزي<input required name="title_en" placeholder="Restaurant Campaign"></label>
 <label>التصنيف<select name="category"><option value="social">سوشيال ميديا</option><option value="identity">هوية ولوجو</option><option value="infographic">إنفوجرافيك</option></select></label>
@@ -88,7 +92,15 @@ async function render(){
   d.appendChild(del);list.appendChild(d);
  });
 }
-function show(){$('#loginBox').hidden=true;$('#form').hidden=false;render().catch(e=>status('حصلت مشكلة في تحميل المشاريع: '+e.message))}
+async function show(){
+ try{
+  const r=await fetch('https://api.github.com/user',{headers:{Authorization:'Bearer '+token}});
+  const u=await r.json();
+  if(u.login!=='Osamahady'){$('#gateMsg').textContent='الحساب ده مش حساب صاحب الموقع.';sessionStorage.removeItem('oh_token');token='';return}
+  $('#gate').hidden=true;$('#app').hidden=false;
+  render().catch(e=>status('حصلت مشكلة في تحميل المشاريع: '+e.message));
+ }catch(e){$('#gateMsg').textContent='حصلت مشكلة في تسجيل الدخول، جرّب تاني.'}
+}
 if(token)show();
 $('#form').onsubmit=async e=>{
  e.preventDefault();const btn=$('#submit');btn.disabled=true;
