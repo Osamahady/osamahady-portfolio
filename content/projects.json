@@ -1,1 +1,245 @@
-{"projects":[]}
+{
+  "projects": [
+    {
+      "title_ar": "MYND — أبعد من مجرد موقع",
+      "title_en": "MYND — Beyond the Website",
+      "category": "social",
+      "cover": "/assets/uploads/mynd-campaign-cover.jpg",
+      "gallery": [
+        {
+          "image": "/assets/uploads/mynd-campaign-01.jpg"
+        },
+        {
+          "image": "/assets/uploads/mynd-campaign-02.jpg"
+        }
+      ],
+      "desc_ar": "حملة سوشيال ميديا وإخراج فني لبراند MYND للحلول الرقمية، بتحول تكلفة ضعف الحضور الرقمي لرسائل بصرية جريئة بالتايبو العربي.",
+      "desc_en": "A social media campaign and art direction for MYND, a digital solutions brand, turning the cost of weak digital presence into bold Arabic typography and conceptual visuals.",
+      "behance": "https://www.behance.net/gallery/255992963/MYND-Beyond-the-Website-Digital-Presence-Campaign"
+    },
+    {
+      "title_ar": "بيست أوف ماركتس — سوشيال ميديا سوبر ماركت",
+      "title_en": "Best of Markets — Supermarket Social Media",
+      "category": "social",
+      "cover": "/assets/uploads/best-of-markets-cover.jpg",
+      "gallery": [
+        {
+          "image": "/assets/uploads/best-of-markets-01.jpg"
+        },
+        {
+          "image": "/assets/uploads/best-of-markets-02.jpg"
+        },
+        {
+          "image": "/assets/uploads/best-of-markets-03.jpg"
+        },
+        {
+          "image": "/assets/uploads/best-of-markets-04.jpg"
+        },
+        {
+          "image": "/assets/uploads/best-of-markets-05.jpg"
+        },
+        {
+          "image": "/assets/uploads/best-of-markets-06.jpg"
+        },
+        {
+          "image": "/assets/uploads/best-of-markets-07.jpg"
+        },
+        {
+          "image": "/assets/uploads/best-of-markets-08.jpg"
+        }
+      ],
+      "desc_ar": "تصميمات سوشيال ميديا ترويجية بالعربي لسوبر ماركت بيست أوف ماركتس في العراق — عروض منتجات وحملات توصيل وبوستات إعلانية متجمعة في مشروع واحد.",
+      "desc_en": "Arabic promotional social media designs for Best of Markets, an Iraqi supermarket — product offers, delivery campaigns and advertising posts collected in one project.",
+      "behance": "https://www.behance.net/gallery/229699285/Supermarket-Social-Media-Design"
+    },
+    {
+      "title_ar": "أكل مصري في الإمارات — حملة سوشيال ميديا",
+      "title_en": "Egyptian Food in UAE — Social Media Campaign",
+      "category": "social",
+      "cover": "/assets/uploads/egyptian-food-uae-cover.jpg",
+      "gallery": [
+        {
+          "image": "/assets/uploads/egyptian-food-uae-01.jpg"
+        }
+      ],
+      "desc_ar": "تصميمات إعلانات أكل وحملة سوشيال ميديا لبراند أكل مصري في الإمارات، بتكوينات شهية وتصميمات ترويجية بالعربي.",
+      "desc_en": "Food advertising and social media campaign visuals for an Egyptian food brand in the UAE, with appetite-driven compositions and Arabic promotional layouts.",
+      "behance": "https://www.behance.net/gallery/244662187/Food-Advertising-Social-Media-Campaign-Design"
+    },
+    {
+      "title_ar": "إسكندرية — إنفوجرافيك مدينة",
+      "title_en": "Alexandria — City Infographic",
+      "category": "infographic",
+      "cover": "/assets/uploads/alexandria-infographic-cover.jpg",
+      "gallery": [
+        {
+          "image": "/assets/uploads/alexandria-infographic-01.jpg"
+        },
+        {
+          "image": "/assets/uploads/alexandria-infographic-02.jpg"
+        },
+        {
+          "image": "/assets/uploads/alexandria-infographic-03.jpg"
+        },
+        {
+          "image": "/assets/uploads/alexandria-infographic-04.jpg"
+        },
+        {
+          "image": "/assets/uploads/alexandria-infographic-05.jpg"
+        },
+        {
+          "image": "/assets/uploads/alexandria-infographic-06.jpg"
+        },
+        {
+          "image": "/assets/uploads/alexandria-infographic-07.jpg"
+        },
+        {
+          "image": "/assets/uploads/alexandria-infographic-08.jpg"
+        },
+        {
+          "image": "/assets/uploads/alexandria-infographic-09.jpg"
+        },
+        {
+          "image": "/assets/uploads/alexandria-infographic-10.jpg"
+        },
+        {
+          "image": "/assets/uploads/alexandria-infographic-11.jpg"
+        },
+        {
+          "image": "/assets/uploads/alexandria-infographic-12.jpg"
+        }
+      ],
+      "desc_ar": "مشروع إنفوجرافيك عن مدينة إسكندرية، بيقدم معلومات المدينة برسومات وخرائط وتصميمات منظمة.",
+      "desc_en": "An infographic project about Alexandria, Egypt, presenting city information through illustrated visuals, maps and organized graphic layouts.",
+      "behance": "https://www.behance.net/gallery/234031775/Alexandria-City-Infographic-Information-Design"
+    },
+    {
+      "title_ar": "زينوا — حملة سوشيال ميديا",
+      "title_en": "Zenoa — Social Media Campaign",
+      "category": "social",
+      "cover": "/assets/uploads/zenoa-campaign-cover.jpg",
+      "gallery": [
+        {
+          "image": "/assets/uploads/zenoa-campaign-01.jpg"
+        },
+        {
+          "image": "/assets/uploads/zenoa-campaign-02.jpg"
+        },
+        {
+          "image": "/assets/uploads/zenoa-campaign-03.jpg"
+        },
+        {
+          "image": "/assets/uploads/zenoa-campaign-04.jpg"
+        },
+        {
+          "image": "/assets/uploads/zenoa-campaign-05.jpg"
+        },
+        {
+          "image": "/assets/uploads/zenoa-campaign-06.jpg"
+        },
+        {
+          "image": "/assets/uploads/zenoa-campaign-07.jpg"
+        },
+        {
+          "image": "/assets/uploads/zenoa-campaign-08.jpg"
+        },
+        {
+          "image": "/assets/uploads/zenoa-campaign-09.jpg"
+        },
+        {
+          "image": "/assets/uploads/zenoa-campaign-10.jpg"
+        },
+        {
+          "image": "/assets/uploads/zenoa-campaign-11.jpg"
+        }
+      ],
+      "desc_ar": "تصميم حملة سوشيال ميديا لوكالة زينوا للتسويق، بتصميمات ترويجية بالعربي وتواصل بصري ثابت للبراند.",
+      "desc_en": "Social media campaign design for Zenoa marketing agency, with Arabic promotional visuals, poster layouts and consistent branded communication.",
+      "behance": "https://www.behance.net/gallery/248007659/Zenoa-Social-Media-Campaign-Design"
+    },
+    {
+      "title_ar": "فيرست لاين — حملة سوشيال ميديا",
+      "title_en": "First Line — Social Media Campaign",
+      "category": "social",
+      "cover": "/assets/uploads/first-line-cover.jpg",
+      "gallery": [
+        {
+          "image": "/assets/uploads/first-line-01.jpg"
+        },
+        {
+          "image": "/assets/uploads/first-line-02.jpg"
+        },
+        {
+          "image": "/assets/uploads/first-line-03.jpg"
+        },
+        {
+          "image": "/assets/uploads/first-line-04.jpg"
+        },
+        {
+          "image": "/assets/uploads/first-line-05.jpg"
+        },
+        {
+          "image": "/assets/uploads/first-line-06.jpg"
+        },
+        {
+          "image": "/assets/uploads/first-line-07.jpg"
+        },
+        {
+          "image": "/assets/uploads/first-line-08.jpg"
+        },
+        {
+          "image": "/assets/uploads/first-line-09.jpg"
+        }
+      ],
+      "desc_ar": "تصميمات حملة سوشيال ميديا بالعربي لفيرست لاين في السعودية، بتصميمات ترويجية وإعلانية للبراند.",
+      "desc_en": "Arabic social media campaign designs for First Line in Saudi Arabia, with branded promotional visuals and digital advertising layouts.",
+      "behance": "https://www.behance.net/gallery/250543403/First-Line-Social-Media-Campaign-Design"
+    },
+    {
+      "title_ar": "كلاس مان — سوشيال ميديا حلاقة رجالي",
+      "title_en": "Clas Man — Barbershop Social Media",
+      "category": "social",
+      "cover": "/assets/uploads/clas-man-barbershop-cover.jpg",
+      "gallery": [
+        {
+          "image": "/assets/uploads/clas-man-barbershop-01.jpg"
+        },
+        {
+          "image": "/assets/uploads/clas-man-barbershop-02.jpg"
+        },
+        {
+          "image": "/assets/uploads/clas-man-barbershop-03.jpg"
+        },
+        {
+          "image": "/assets/uploads/clas-man-barbershop-04.jpg"
+        },
+        {
+          "image": "/assets/uploads/clas-man-barbershop-05.jpg"
+        },
+        {
+          "image": "/assets/uploads/clas-man-barbershop-06.jpg"
+        }
+      ],
+      "desc_ar": "تصميمات سوشيال ميديا لصالون حلاقة رجالي كلاس مان، بتصميمات ترويجية عصرية وهوية بصرية ثابتة.",
+      "desc_en": "Social media designs for Clas Man barbershop, with modern promotional visuals and consistent branded communication.",
+      "behance": "https://www.behance.net/gallery/247042911/Clas-Man-Barbershop-Social-Media-Design"
+    },
+    {
+      "title_ar": "سفر وعمرة وعروض — تصميمات سوشيال ميديا",
+      "title_en": "Travel, Umrah & Offers — Social Media Designs",
+      "category": "social",
+      "cover": "/assets/uploads/travel-umrah-offers-cover.jpg",
+      "gallery": [
+        {
+          "image": "/assets/uploads/travel-umrah-offers-01.jpg"
+        },
+        {
+          "image": "/assets/uploads/travel-umrah-offers-02.jpg"
+        }
+      ],
+      "desc_ar": "تصميمات سوشيال ميديا للسفر والعمرة والعروض السياحية، بتصميمات ترويجية بالعربي لبرامج السفر والحجوزات.",
+      "desc_en": "Social media designs for travel, Umrah and tourism offers, with Arabic promotional visuals for travel programs and bookings.",
+      "behance": "https://www.behance.net/gallery/244809259/Social-Media-Designs-Travel-(Travel-Umrah-Offers)"
+    }
+  ]
+}
