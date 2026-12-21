@@ -1,0 +1,35 @@
+name: travel
+on:
+  push:
+    paths: ['.github/workflows/travel.yml']
+permissions:
+  contents: write
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - << 'PY'
+          import json,os,zipfile
+          for zn in ['travel-umrah.zip','travel-umrah-2.zip','travel-umrah-3.zip','travel-umrah-4.zip','travel-umrah-5.zip']:
+              z=zipfile.ZipFile(zn);print(zn,z.namelist())
+              for name in z.namelist():
+                  base=os.path.basename(name).lower()
+                  if base.endswith('.jpg'):
+                      open('assets/uploads/travel-umrah-offers-'+base,'wb').write(z.read(name))
+              os.remove(zn)
+          data=json.load(open('content/projects.json'))
+          for p in data['projects']:
+              if 'travel-umrah' in p.get('cover',''):
+                  p['cover']='/assets/uploads/travel-umrah-offers-cover.jpg'
+                  p['gallery']=[{'image':f'/assets/uploads/travel-umrah-offers-{i:02d}.jpg'} for i in range(1,33)]
+          json.dump(data,open('content/projects.json','w'),ensure_ascii=False,indent=2)
+          PY
+      - run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          rm .github/workflows/travel.yml
+          git add -A
+          git commit -m 'Travel Umrah originals gallery 32'
+          git push
