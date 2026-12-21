@@ -1,0 +1,44 @@
+name: egyptian-mynd
+on:
+  push:
+    paths: ['.github/workflows/egyptian-mynd.yml']
+permissions:
+  contents: write
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q Pillow
+      - run: |
+          python3 - << 'PY'
+          import json,os,zipfile,urllib.request,io,shutil
+          from PIL import Image
+          z=zipfile.ZipFile('egyptian-food.zip');print(z.namelist())
+          for name in z.namelist():
+              base=os.path.basename(name).lower()
+              if base.endswith('.jpg') and base!='cover.jpg':
+                  open('assets/uploads/egyptian-food-uae-'+base,'wb').write(z.read(name))
+          shutil.copy('cover-crop.jpg','assets/uploads/egyptian-food-uae-cover.jpg')
+          mynd=['641e3e255992963.6ab02c61a32ca.gif','20d876255992963.6ab018480feb6.gif','02e742255992963.6ab1124b5a596.jpg','d7aa11255992963.6ab03654cbf23.jpg','5ce31e255992963.6ab03654ca98e.jpg','bef032255992963.6ab03654cc6a5.jpg','290fab255992963.6ab03654cb746.jpg','259ad2255992963.6ab112a3d7319.jpg','cbca0b255992963.6ab03654ccd56.jpg','7cab6f255992963.6ab03654cd4ae.jpg','f37fc6255992963.6ab03654cb0b1.jpg']
+          for i,n in enumerate(mynd,1):
+              req=urllib.request.Request('https://mir-s3-cdn-cf.behance.net/project_modules/fs/'+n,headers={'User-Agent':'Mozilla/5.0'})
+              c=urllib.request.urlopen(req,timeout=60).read();print(n,len(c))
+              im=Image.open(io.BytesIO(c));im.seek(0);im.convert('RGB').save(f'assets/uploads/mynd-campaign-{i:02d}.jpg',quality=90)
+          data=json.load(open('content/projects.json'))
+          for p in data['projects']:
+              if 'egyptian-food-uae' in p.get('cover',''):
+                  p['cover']='/assets/uploads/egyptian-food-uae-cover.jpg'
+                  p['gallery']=[{'image':f'/assets/uploads/egyptian-food-uae-{i:02d}.jpg'} for i in range(1,18)]
+              if 'mynd-campaign' in p.get('cover',''):
+                  p['gallery']=[{'image':f'/assets/uploads/mynd-campaign-{i:02d}.jpg'} for i in range(1,12)]
+          json.dump(data,open('content/projects.json','w'),ensure_ascii=False,indent=2)
+          os.remove('egyptian-food.zip');os.remove('cover-crop.jpg')
+          PY
+      - run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          rm .github/workflows/egyptian-mynd.yml
+          git add -A
+          git commit -m 'Egyptian Food originals with cropped cover and complete MYND gallery'
+          git push
