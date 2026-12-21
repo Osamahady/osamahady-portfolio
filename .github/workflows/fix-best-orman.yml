@@ -1,0 +1,59 @@
+name: fix-best-orman
+on:
+  push:
+    paths: ['.github/workflows/fix-best-orman.yml']
+permissions:
+  contents: write
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - << 'PY'
+          import json,os,zipfile,urllib.request,hashlib,glob
+          best=['594427229699285.6869668f75a0c.png','9961db229699285.6869668f75518.png','0d38f0229699285.6869668f74d1f.png','c942f8229699285.6869668f785a1.png','fbc3ae229699285.6869668f775ec.png','fb3fa6229699285.6869668f77dda.png','6a4b3b229699285.6869668f77a33.png','b7e1c0229699285.6869668f77eb4.png','8cbd44229699285.6869668f770f0.png','a9d8e2229699285.6869668f7450e.png','dcc8de229699285.6869668f79290.png','5a1f3f229699285.6869668f749a1.png','1c4a09235036939.68cf126495bbb.png','9a9e1a235036939.68cf1264951ff.png','a27d2d235036939.68cf1264956e8.png','f53d3d235036939.68cf126495ae8.png','0d3d07235036939.68cf1264950e0.png','2a53f7235036939.68cf126494d0f.png','1e1c5a235036939.68cf126494ff7.png']
+          kinds=['1400_webp','fs_webp','1400','max_1200','disp']
+          def fetch(name):
+              for k in kinds:
+                  try:
+                      req=urllib.request.Request(f'https://mir-s3-cdn-cf.behance.net/project_modules/{k}/{name}',headers={'User-Agent':'Mozilla/5.0'})
+                      c=urllib.request.urlopen(req,timeout=30).read()
+                      if len(c)>15000: return c
+                  except Exception as e: print(name,k,e)
+              return None
+          gallery=[];seen=set()
+          for n in best:
+              c=fetch(n)
+              if not c: print('skip',n);continue
+              h=hashlib.md5(c).hexdigest()
+              if h in seen: continue
+              seen.add(h)
+              fn=f'assets/uploads/best-of-markets-{len(gallery)+1:02d}.jpg'
+              open(fn,'wb').write(c);gallery.append({'image':'/'+fn});print(fn,len(c))
+          print('best gallery',len(gallery))
+          data=json.load(open('content/projects.json'))
+          for p in data['projects']:
+              if 'best-of-markets' in p.get('cover',''):
+                  p['gallery']=gallery
+                  p['cover']='/assets/uploads/best-of-markets-cover.jpg'
+                  open('assets/uploads/best-of-markets-cover.jpg','wb').write(open(gallery[0]['image'][1:],'rb').read())
+          z=zipfile.ZipFile('orman-garden.zip')
+          print(z.namelist())
+          for name in z.namelist():
+              base=os.path.basename(name)
+              if base.lower().endswith(('.jpg','.jpeg','.png')):
+                  out='assets/uploads/orman-garden-'+base.lower()
+                  open(out,'wb').write(z.read(name));print(out)
+          if not any('orman-garden' in p.get('cover','') for p in data['projects']):
+              data['projects'].append({'title_ar':'حديقة الأورمان — هوية بصرية','title_en':'Orman Garden — Visual Identity','category':'identity','cover':'/assets/uploads/orman-garden-cover.jpg','gallery':[{'image':f'/assets/uploads/orman-garden-{i:02d}.jpg'} for i in range(1,23)],'desc_ar':'هوية بصرية لحديقة الأورمان مستوحاة من زهرة الكاليندرا — لوجو ومطبوعات ولافتات وبوسترات وتطبيقات بالأخضر الغامق والليموني.','desc_en':'Visual identity for Orman Garden inspired by the Calliandra flower — logo, stationery, signage, posters and applications in deep forest green and lime.','behance':''})
+          json.dump(data,open('content/projects.json','w'),ensure_ascii=False,indent=2)
+          os.remove('orman-garden.zip')
+          PY
+      - run: |
+          git config user.name github-actions
+          git config user.email actions@github.com
+          rm .github/workflows/fix-best-orman.yml
+          git add -A
+          git commit -m 'Redo Best of Markets gallery and add Orman Garden identity'
+          git push
