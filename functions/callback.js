@@ -8,6 +8,6 @@ export async function onRequest(context){
  const data=await res.json();
  if(!data.access_token) return new Response('Login failed.',{status:400});
  const content=JSON.stringify({token:data.access_token,provider:'github'});
- const html=`<!doctype html><html><body><script>const receiveMessage=e=>{window.opener.postMessage('authorization:github:success:${content}',e.origin)};window.addEventListener('message',receiveMessage,false);window.opener.postMessage('authorizing:github','*');</script></body></html>`;
+ const html=`<!doctype html><html><body><script>const receiveMessage=e=>{window.opener.postMessage('authorization:github:success:${content}',e.origin);setTimeout(()=>window.close(),300)};window.addEventListener('message',receiveMessage,false);window.opener.postMessage('authorizing:github','*');</script></body></html>`;
  return new Response(html,{headers:{'Content-Type':'text/html'}});
 }
