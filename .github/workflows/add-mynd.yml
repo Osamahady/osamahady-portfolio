@@ -1,0 +1,42 @@
+name: add-mynd
+on:
+  workflow_dispatch:
+  push:
+    paths: ['.github/workflows/add-mynd.yml']
+permissions:
+  contents: write
+jobs:
+  add:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch images and update projects
+        run: |
+          mkdir -p assets/uploads
+          B=https://mir-s3-cdn-cf.behance.net/project_modules/fs_webp
+          curl -fL $B/d7aa11255992963.6ab03654cbf23.jpg -o assets/uploads/mynd-campaign-cover.jpg
+          curl -fL $B/d7aa11255992963.6ab03654cbf23.jpg -o assets/uploads/mynd-campaign-01.jpg
+          curl -fL $B/bc95d5255992963.6ab03654c9b7f.jpg -o assets/uploads/mynd-campaign-02.jpg
+          curl -fL $B/1d6a03255992963.6ab03654cc1ad.jpg -o assets/uploads/mynd-campaign-03.jpg
+          curl -fL $B/6e65c2255992963.6ab03654ca0d0.jpg -o assets/uploads/mynd-campaign-04.jpg
+          curl -fL $B/bef032255992963.6ab03654cc6a5.jpg -o assets/uploads/mynd-campaign-05.jpg
+          curl -fL $B/290f65255992963.6ab03654cab4d.jpg -o assets/uploads/mynd-campaign-06.jpg
+          curl -fL $B/259a63255992963.6ab03654c951f.jpg -o assets/uploads/mynd-campaign-07.jpg
+          curl -fL $B/cbcae2255992963.6ab03654cb5d3.jpg -o assets/uploads/mynd-campaign-08.jpg
+          curl -fL $B/7cab9c255992963.6ab03654cb04c.jpg -o assets/uploads/mynd-campaign-09.jpg
+          curl -fL $B/f37f3a255992963.6ab03654cc0e4.jpg -o assets/uploads/mynd-campaign-10.jpg
+          ls -l assets/uploads
+          python3 - <<'PY'
+          import json
+          p=json.load(open('content/projects.json'))
+          proj={"title_ar":"MYND \u2014 \u0623\u0628\u0639\u062f \u0645\u0646 \u0645\u062c\u0631\u062f \u0645\u0648\u0642\u0639","title_en":"MYND \u2014 Beyond the Website","category":"social","cover":"/assets/uploads/mynd-campaign-cover.jpg","gallery":[{"image":f"/assets/uploads/mynd-campaign-{i:02d}.jpg"} for i in range(1,11)],"desc_ar":"\u062d\u0645\u0644\u0629 \u0633\u0648\u0634\u064a\u0627\u0644 \u0645\u064a\u062f\u064a\u0627 \u0648\u0625\u062e\u0631\u0627\u062c \u0641\u0646\u064a \u0644\u0628\u0631\u0627\u0646\u062f MYND \u0644\u0644\u062d\u0644\u0648\u0644 \u0627\u0644\u0631\u0642\u0645\u064a\u0629\u060c \u0628\u062a\u062d\u0648\u0644 \u062a\u0643\u0644\u0641\u0629 \u0636\u0639\u0641 \u0627\u0644\u062d\u0636\u0648\u0631 \u0627\u0644\u0631\u0642\u0645\u064a \u0644\u0631\u0633\u0627\u0626\u0644 \u0628\u0635\u0631\u064a\u0629 \u062c\u0631\u064a\u0626\u0629 \u0628\u0627\u0644\u062a\u0627\u064a\u0628\u0648 \u0627\u0644\u0639\u0631\u0628\u064a.","desc_en":"A social media campaign and art direction for MYND, a digital solutions brand, turning the cost of weak digital presence into bold Arabic typography and conceptual visuals.","behance":"https://www.behance.net/gallery/255992963/MYND-Beyond-the-Website-Digital-Presence-Campaign"}
+          p['projects']=[x for x in p.get('projects',[]) if x.get('title_en')!=proj['title_en']]
+          p['projects'].insert(0,proj)
+          json.dump(p,open('content/projects.json','w'),ensure_ascii=False,indent=2)
+          PY
+          rm .github/workflows/add-mynd.yml
+          git config user.name Osamahady
+          git config user.email osamahady215@gmail.com
+          git add -A
+          git commit -m 'Add MYND Beyond the Website project from Behance'
+          git push
