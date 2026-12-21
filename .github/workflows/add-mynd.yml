@@ -17,15 +17,16 @@ jobs:
           names=['d7aa11255992963.6ab03654cbf23.jpg','bc95d5255992963.6ab03654c9b7f.jpg','1d6a03255992963.6ab03654cc1ad.jpg','6e65c2255992963.6ab03654ca0d0.jpg','bef032255992963.6ab03654cc6a5.jpg','290f65255992963.6ab03654cab4d.jpg','259a63255992963.6ab03654c951f.jpg','cbcae2255992963.6ab03654cb5d3.jpg','7cab9c255992963.6ab03654cb04c.jpg','f37f3a255992963.6ab03654cc0e4.jpg']
           os.makedirs('assets/uploads',exist_ok=True)
           def fetch(name):
-              for kind in ['fs_webp','1400','max_632_webp','fs','max_1200']:
-                  url=f'https://mir-s3-cdn-cf.behance.net/project_modules/{kind}/{name}'
-                  try:
-                      req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0','Referer':'https://www.behance.net/'})
-                      data=urllib.request.urlopen(req,timeout=30).read()
-                      if len(data)>8000:
-                          print(name,kind,len(data)); return data
-                  except Exception as e:
-                      print(name,kind,e)
+              for base in ['https://mir-cdn.behance.net/v1/rendition/project_modules','https://mir-s3-cdn-cf.behance.net/project_modules']:
+                  for kind in ['fs_webp','1400','max_632_webp','fs','max_1200','disp']:
+                      url=f'{base}/{kind}/{name}'
+                      try:
+                          req=urllib.request.Request(url,headers={'User-Agent':'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36','Referer':'https://www.behance.net/','Accept':'image/avif,image/webp,image/*'})
+                          data=urllib.request.urlopen(req,timeout=30).read()
+                          if len(data)>8000:
+                              print(name,base,kind,len(data)); return data
+                      except Exception as e:
+                          print(name,kind,e)
               return None
           gallery=[]
           for name in names:
@@ -35,7 +36,7 @@ jobs:
                   open('assets/uploads/'+out,'wb').write(data)
                   gallery.append({"image":"/assets/uploads/"+out})
           print('gallery count',len(gallery))
-          assert len(gallery)>=5
+          assert len(gallery)>=5, len(gallery)
           open('assets/uploads/mynd-campaign-cover.jpg','wb').write(open('assets/uploads/mynd-campaign-01.jpg','rb').read())
           p=json.load(open('content/projects.json'))
           proj={"title_ar":"MYND \u2014 \u0623\u0628\u0639\u062f \u0645\u0646 \u0645\u062c\u0631\u062f \u0645\u0648\u0642\u0639","title_en":"MYND \u2014 Beyond the Website","category":"social","cover":"/assets/uploads/mynd-campaign-cover.jpg","gallery":gallery,"desc_ar":"\u062d\u0645\u0644\u0629 \u0633\u0648\u0634\u064a\u0627\u0644 \u0645\u064a\u062f\u064a\u0627 \u0648\u0625\u062e\u0631\u0627\u062c \u0641\u0646\u064a \u0644\u0628\u0631\u0627\u0646\u062f MYND \u0644\u0644\u062d\u0644\u0648\u0644 \u0627\u0644\u0631\u0642\u0645\u064a\u0629\u060c \u0628\u062a\u062d\u0648\u0644 \u062a\u0643\u0644\u0641\u0629 \u0636\u0639\u0641 \u0627\u0644\u062d\u0636\u0648\u0631 \u0627\u0644\u0631\u0642\u0645\u064a \u0644\u0631\u0633\u0627\u0626\u0644 \u0628\u0635\u0631\u064a\u0629 \u062c\u0631\u064a\u0626\u0629 \u0628\u0627\u0644\u062a\u0627\u064a\u0628\u0648 \u0627\u0644\u0639\u0631\u0628\u064a.","desc_en":"A social media campaign and art direction for MYND, a digital solutions brand, turning the cost of weak digital presence into bold Arabic typography and conceptual visuals.","behance":"https://www.behance.net/gallery/255992963/MYND-Beyond-the-Website-Digital-Presence-Campaign"}
