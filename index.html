@@ -2593,8 +2593,8 @@ ar:{
 /* ---------- dashboard projects: content/projects.json ----------
    The /admin dashboard (Decap, GitHub login) saves new projects to
    content/projects.json and uploads images to /assets/uploads/. On load we
-   fetch that file (relative, so it works on the live site) and prepend any
-   projects to the built-in ones, in the same card / filter / project-page /
+   fetch that file (relative, so it works on the live site) and append any
+   projects after the built-in ones, in the same card / filter / project-page /
    gallery / prev-next system. If the fetch fails, the file is missing or
    empty, the built-in projects stay exactly as they are. */
 function cmsSlugify(text){
@@ -2625,9 +2625,8 @@ function cmsParagraphs(desc, fallback){
 function applyCmsProjects(list){
   if (!Array.isArray(list) || !list.length) return 0;
   var added = 0;
-  /* Walk backwards while prepending so dashboard order stays as saved,
-     newest/first entry first. */
-  for (var i = list.length - 1; i >= 0; i--){
+  /* Added projects go below the built-in ones, in the order saved. */
+  for (var i = 0; i < list.length; i++){
     var raw = list[i];
     if (!raw || typeof raw !== "object") continue;
     var titleEn = cmsText(raw.title_en) || cmsText(raw.title_ar);
@@ -2653,9 +2652,9 @@ function applyCmsProjects(list){
       title:titleAr, desc:descAr};
     if (behance){ cardEn.where = "Behance"; cardEn.url = behance;
                   cardAr.where = "Behance"; cardAr.url = behance; }
-    T.en.projects.unshift(cardEn);
-    T.ar.projects.unshift(cardAr);
-    SLUGS.unshift(slug);
+    T.en.projects.push(cardEn);
+    T.ar.projects.push(cardAr);
+    SLUGS.push(slug);
     CMS_SLUGS[slug] = true;
     COVER_FILE[slug] = cover;
     GALLERY[slug] = gallery.map(function(src){ return [src, 1200, 900]; });
