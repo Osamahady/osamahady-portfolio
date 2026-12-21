@@ -43,9 +43,6 @@
         },
         {
           "image": "/assets/uploads/best-of-markets-07.jpg"
-        },
-        {
-          "image": "/assets/uploads/best-of-markets-08.jpg"
         }
       ],
       "desc_ar": "تصميمات سوشيال ميديا ترويجية بالعربي لسوبر ماركت بيست أوف ماركتس في العراق — عروض منتجات وحملات توصيل وبوستات إعلانية متجمعة في مشروع واحد.",
@@ -240,6 +237,83 @@
       "desc_ar": "تصميمات سوشيال ميديا للسفر والعمرة والعروض السياحية، بتصميمات ترويجية بالعربي لبرامج السفر والحجوزات.",
       "desc_en": "Social media designs for travel, Umrah and tourism offers, with Arabic promotional visuals for travel programs and bookings.",
       "behance": "https://www.behance.net/gallery/244809259/Social-Media-Designs-Travel-(Travel-Umrah-Offers)"
+    },
+    {
+      "title_ar": "حديقة الأورمان — هوية بصرية",
+      "title_en": "Orman Garden — Visual Identity",
+      "category": "identity",
+      "cover": "/assets/uploads/orman-garden-cover.jpg",
+      "gallery": [
+        {
+          "image": "/assets/uploads/orman-garden-01.jpg"
+        },
+        {
+          "image": "/assets/uploads/orman-garden-02.jpg"
+        },
+        {
+          "image": "/assets/uploads/orman-garden-03.jpg"
+        },
+        {
+          "image": "/assets/uploads/orman-garden-04.jpg"
+        },
+        {
+          "image": "/assets/uploads/orman-garden-05.jpg"
+        },
+        {
+          "image": "/assets/uploads/orman-garden-06.jpg"
+        },
+        {
+          "image": "/assets/uploads/orman-garden-07.jpg"
+        },
+        {
+          "image": "/assets/uploads/orman-garden-08.jpg"
+        },
+        {
+          "image": "/assets/uploads/orman-garden-09.jpg"
+        },
+        {
+          "image": "/assets/uploads/orman-garden-10.jpg"
+        },
+        {
+          "image": "/assets/uploads/orman-garden-11.jpg"
+        },
+        {
+          "image": "/assets/uploads/orman-garden-12.jpg"
+        },
+        {
+          "image": "/assets/uploads/orman-garden-13.jpg"
+        },
+        {
+          "image": "/assets/uploads/orman-garden-14.jpg"
+        },
+        {
+          "image": "/assets/uploads/orman-garden-15.jpg"
+        },
+        {
+          "image": "/assets/uploads/orman-garden-16.jpg"
+        },
+        {
+          "image": "/assets/uploads/orman-garden-17.jpg"
+        },
+        {
+          "image": "/assets/uploads/orman-garden-18.jpg"
+        },
+        {
+          "image": "/assets/uploads/orman-garden-19.jpg"
+        },
+        {
+          "image": "/assets/uploads/orman-garden-20.jpg"
+        },
+        {
+          "image": "/assets/uploads/orman-garden-21.jpg"
+        },
+        {
+          "image": "/assets/uploads/orman-garden-22.jpg"
+        }
+      ],
+      "desc_ar": "هوية بصرية لحديقة الأورمان مستوحاة من زهرة الكاليندرا — لوجو ومطبوعات ولافتات وبوسترات وتطبيقات بالأخضر الغامق والليموني.",
+      "desc_en": "Visual identity for Orman Garden inspired by the Calliandra flower — logo, stationery, signage, posters and applications in deep forest green and lime.",
+      "behance": ""
     }
   ]
 }
