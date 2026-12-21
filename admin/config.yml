@@ -7,6 +7,35 @@ backend:
 media_folder: assets/uploads
 public_folder: /assets/uploads
 collections:
+  - name: projects
+    label: مشاريعي
+    files:
+      - name: projects
+        label: إضافة وتعديل المشاريع
+        file: content/projects.json
+        fields:
+          - label: المشاريع الجديدة (الأول يظهر الأول)
+            name: projects
+            widget: list
+            summary: "{{title_ar}} — {{title_en}}"
+            fields:
+              - {label: اسم المشروع بالإنجليزي, name: title_en, widget: string}
+              - {label: اسم المشروع بالعربي, name: title_ar, widget: string}
+              - label: التصنيف
+                name: category
+                widget: select
+                options:
+                  - {label: سوشيال ميديا, value: social}
+                  - {label: هوية ولوجو, value: identity}
+                  - {label: إنفوجرافيك, value: infographic}
+              - {label: صورة الكافر, name: cover, widget: image}
+              - label: صور المشروع
+                name: gallery
+                widget: list
+                field: {label: صورة, name: image, widget: image}
+              - {label: وصف قصير بالإنجليزي, name: desc_en, widget: text, required: false}
+              - {label: وصف قصير بالعربي, name: desc_ar, widget: text, required: false}
+              - {label: لينك Behance (اختياري), name: behance, widget: string, required: false}
   - name: site
     label: إعدادات الموقع
     files:
@@ -18,18 +47,3 @@ collections:
           - {label: الاسم بالعربي, name: name_ar, widget: string}
           - {label: واتساب, name: whatsapp, widget: string}
           - {label: الإيميل, name: email, widget: string}
-  - name: projects
-    label: المشاريع
-    files:
-      - name: projects
-        label: ترتيب وأسماء المشاريع
-        file: content/projects.json
-        fields:
-          - label: المشاريع
-            name: projects
-            widget: list
-            fields:
-              - {label: الاسم بالإنجليزي, name: title_en, widget: string}
-              - {label: الاسم بالعربي, name: title_ar, widget: string}
-              - {label: التصنيف, name: category, widget: select, options: [social, identity]}
-              - {label: الكافر, name: cover, widget: image, required: false}
