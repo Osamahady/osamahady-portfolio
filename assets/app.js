@@ -65,7 +65,7 @@ en:{
   name:"Osama Hady", logoSub:"Graphic Designer · Alexandria",
   navServices:"Services", navWork:"Work", navProcess:"Process", navAbout:"About", navCta:"Start a project",
   kicker:"Available for new projects — Egypt & Gulf", h1a:"Osama", h1b:"Hady",
-  role:"Social media & brand identity designer turning your brand into something <b>noticed and remembered</b>",
+  role:"Social media & brand identity designer turning brands into something <b>noticed and remembered</b>",
   sub:"I work with restaurants, cafés, startups and teachers: social media campaigns, Arabic logo & identity, and key visuals that fit your brand — from Alexandria, remote across Egypt and the Gulf.",
   cta1:"WhatsApp me →", cta2:"See my work",
   st1b:"3+", st1:"years of design experience", st2:"featured projects", st3b:"Egypt + Gulf", st3:"agency & freelance — remote",

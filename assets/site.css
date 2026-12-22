@@ -1665,3 +1665,35 @@ html[lang="ar"] .badge-name{font-family:"IBM Plex Sans Arabic",sans-serif;font-w
   html[lang="ar"] .role{font-size:19px;line-height:1.95;max-width:100%}
   html[lang="ar"] .role b{margin-top:6px}
 }
+
+/* v2 mobile polish (390/360) — Osama's 9 edits, 2026-12-22 */
+.role{text-wrap:balance}
+html[lang="ar"] [data-i="st1b"]{direction:ltr;unicode-bidi:isolate}
+.logo{min-height:44px}
+.lang a,.lang button{min-height:44px}
+@media (max-width:900px){
+  .hero-copy .hero-cta{order:4;margin-top:22px}
+  .hero-img{order:5;width:min(300px,80%);margin:22px auto 30px}
+  .hero-copy .sub{order:6}
+  .sub{font-size:16.5px;line-height:1.65}
+  html[lang="ar"] .sub{line-height:1.85}
+  .about p,.svc-body p,.pv-desc p,.card-meta p{font-size:16px;line-height:1.7}
+  html[lang="ar"] .about p,html[lang="ar"] .svc-body p,html[lang="ar"] .pv-desc p,html[lang="ar"] .card-meta p{line-height:1.88}
+}
+@media (max-width:640px){
+  .about-stage{height:auto;min-height:0;display:flex;flex-direction:column;align-items:center;padding-top:8px}
+  .bd-pol{display:none}
+  .about h2{font-size:30px}
+  .board-person{position:relative;left:auto;bottom:auto;transform:none;width:min(82%,300px);margin:0 auto}
+  .bd-note{position:relative;inset:auto;transform:rotate(-1.5deg);width:min(88%,320px);margin:-18px auto 6px}
+  .cover{aspect-ratio:4/3}
+  .cover img{object-position:50% 35%}
+  .card[href*="orman-garden"] .cover,.card[href*="egyptian-food"] .cover{background:var(--paper,#fff8e7)}
+  .card[href*="orman-garden"] .cover img,.card[href*="egyptian-food"] .cover img{object-fit:contain;object-position:50% 50%}
+  .filters{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .filters button{justify-content:center;display:inline-flex;align-items:center}
+  .foot-nav{gap:2px 10px}
+}
+@media (max-width:374px){
+  .foot-nav{display:grid;grid-template-columns:repeat(3,auto);justify-content:center}
+}
