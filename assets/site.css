@@ -1750,3 +1750,22 @@ html[lang="en"] .role b{margin-inline:0}
   .card[href*="2go-travel"] .cover{background:var(--paper,#fff8e7)}
   .card[href*="2go-travel"] .cover img{object-fit:contain;object-position:50% 50%}
 }
+
+/* mobile-first final round (Osama 2026-12-22): work right after hero on mobile;
+   hero image stickers reduced to experience badge + signature. Desktop untouched. */
+@media (max-width:900px){
+  main{display:flex;flex-direction:column}
+  main>.hero{order:1}
+  main>#work{order:2}
+  main>#services{order:3}
+  main>#process{order:4}
+  main>#contact{order:5}
+  main>footer{order:6}
+  main>#projectView{order:7}
+  /* work follows hero now: folder link redundant on mobile, keeps first cover in 2nd screen */
+  .folder-wrap{display:none}
+  .hero-img{width:min(280px,78%);margin-bottom:18px}
+}
+@media (max-width:640px){
+  .hero-img .oh-sticker,.hero-img .sticker.s2{display:none}
+}
