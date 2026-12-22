@@ -1712,3 +1712,17 @@ body,.hero-copy,.sec-head,.svc-body,.card-meta,.step,.about,.pv-desc,.pv-case,.f
 .pv-nav a,.pv-nav a:last-child{text-align:start}
 .stat,.stat:nth-child(3){text-align:start}
 .tools,.tags{justify-content:flex-start}
+
+/* v2 name + CTA alignment (Osama 2026-12-22): big name start-aligned like all text;
+   CTA text centered in its box on one line, arrow never wraps under the label. */
+.formal-name,h1,.contact h2,.pv-cta h2,.sec-head h2,.about h2,.pv-title{text-align:start}
+.btn,.cta-wa{justify-content:center;align-items:center;text-align:center;line-height:1.3;white-space:nowrap}
+html[lang="ar"] .btn,html[lang="ar"] .cta-wa{line-height:1.55;padding-block:12px}
+@media (max-width:900px){
+  .hero-grid{align-items:stretch}
+  .hero-copy .formal-name,.hero-copy .role,.hero-copy .sub,.hero-copy .hero-cta,.hero-copy .hero-stats{align-self:stretch;width:100%}
+  .formal-name{text-align:start}
+  .hero-cta .btn{font-size:14.5px;padding:13px 8px;min-height:54px}
+  html[lang="ar"] .hero-cta .btn{padding-block:11px}
+  .contact .btn-ink,.pv-cta .btn{justify-content:center;align-items:center;text-align:center}
+}
