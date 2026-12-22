@@ -1,0 +1,123 @@
+name: Verify live site (temporary)
+
+"on":
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/verify-live.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+      - name: Run live checks in headless Chrome
+        shell: bash
+        run: |
+          set -uo pipefail
+          sleep 20
+          mkdir -p /tmp/verify
+          cd /tmp/verify
+          npm init -y >/dev/null
+          npm i puppeteer-core --no-audit --no-fund
+          cat > verify.mjs <<'EOF'
+          import puppeteer from 'puppeteer-core';
+          import {execSync} from 'node:child_process';
+          const BASE='https://osamahady.pages.dev';
+          const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+          let fails=0;
+          const log=(...a)=>console.log(...a);
+          function check(name,ok,detail){log((ok?'PASS':'FAIL')+' '+name+' :: '+detail);if(!ok)fails++;}
+          const chrome=execSync('which google-chrome || which google-chrome-stable || which chromium-browser || which chromium').toString().trim();
+          log('CHROME='+chrome);
+          const browser=await puppeteer.launch({executablePath:chrome,args:['--no-sandbox','--disable-dev-shm-usage']});
+          async function measure(path,width,height){
+            const page=await browser.newPage();
+            await page.setViewport({width,height,isMobile:width<500,hasTouch:width<500,deviceScaleFactor:1});
+            await page.goto(BASE+path,{waitUntil:'load',timeout:90000});
+            await page.evaluate(async()=>{await document.fonts.ready;});
+            await sleep(1200);
+            const data=await page.evaluate(()=>{
+              const de=document.documentElement;
+              const sections=[...document.querySelectorAll('section')].map(s=>({id:s.id||'',cls:(s.className||'').toString().slice(0,50),heading:((s.querySelector('h1,h2')||{}).innerText||'').replace(/\s+/g,' ').slice(0,55),top:Math.round(s.getBoundingClientRect().top+window.scrollY)})).sort((a,b)=>a.top-b.top);
+              const covers=[...document.querySelectorAll('a[href*="/work/"] img')].map(img=>{const r=img.getBoundingClientRect();return{src:img.currentSrc||img.src,href:img.closest('a').href,top:Math.round(r.top+window.scrollY),w:Math.round(r.width)};}).filter(c=>c.w>50).sort((a,b)=>a.top-b.top);
+              return{innerWidth:window.innerWidth,innerHeight:window.innerHeight,docScrollWidth:de.scrollWidth,bodyScrollWidth:document.body?document.body.scrollWidth:0,sections,firstCover:covers[0]||null,coverCount:covers.length};
+            });
+            await page.close();
+            return data;
+          }
+          for(const [label,path] of [['EN','/'],['AR','/ar/']]){
+            for(const w of [390,360]){
+              const m=await measure(path,w,844);
+              const sw=Math.max(m.docScrollWidth,m.bodyScrollWidth);
+              check('CHECK1 no-hscroll '+label+' '+w,sw<=m.innerWidth,'innerWidth='+m.innerWidth+' docScrollWidth='+m.docScrollWidth+' bodyScrollWidth='+m.bodyScrollWidth);
+              if(w===390){
+                log('SECTIONS mobile '+label+' '+JSON.stringify(m.sections));
+                log('FIRSTCOVER mobile '+label+' '+JSON.stringify(m.firstCover));
+                check('CHECK2 first-cover-2nd-screen '+label,!!m.firstCover&&m.firstCover.top<=1688,'top='+(m.firstCover&&m.firstCover.top)+' target<=1688 href='+(m.firstCover&&m.firstCover.href));
+              }
+            }
+          }
+          for(const [label,path] of [['EN','/'],['AR','/ar/']]){
+            const m=await measure(path,1280,800);
+            log('SECTIONS desktop '+label+' '+JSON.stringify(m.sections));
+            log('FIRSTCOVER desktop '+label+' '+JSON.stringify(m.firstCover));
+          }
+          await browser.close();
+          async function waFrom(path){const r=await fetch(BASE+path);const html=await r.text();const hrefs=[...html.matchAll(/href="([^"]*wa\.me[^"]*)"/g)].map(m=>m[1].replace(/&amp;/g,'&'));return{status:r.status,hrefs};}
+          let allWa=[];
+          for(const p of ['/','/ar/','/work/zenoa-social-media-campaign/']){
+            const res=await waFrom(p);
+            log('WA page '+p+' status='+res.status+' count='+res.hrefs.length);
+            res.hrefs.forEach(h=>log('WA href '+h));
+            allWa=allWa.concat(res.hrefs);
+          }
+          const badWa=allWa.filter(h=>!h.startsWith('https://wa.me/201274963131'));
+          check('CHECK3 wa-prefix',allWa.length>0&&badWa.length===0,'total='+allWa.length+' bad='+JSON.stringify(badWa));
+          const proj=await waFrom('/work/zenoa-social-media-campaign/');
+          const texts=proj.hrefs.map(h=>{try{return new URL(h).searchParams.get('text')||'';}catch{return '';}});
+          log('WA project text params '+JSON.stringify(texts));
+          check('CHECK3 project-wa-text-mentions-zenoa',texts.some(t=>/zenoa/i.test(t)),JSON.stringify(texts));
+          const sm=await fetch(BASE+'/sitemap.xml');
+          const smText=await sm.text();
+          const locs=[...smText.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1].trim());
+          log('SITEMAP status='+sm.status+' urls='+locs.length);
+          let ok200=0;const bad=[];
+          for(const u of locs){
+            try{const r=await fetch(u,{redirect:'follow'});await r.arrayBuffer();if(r.status===200)ok200++;else bad.push(u+' -> '+r.status);}
+            catch(e){bad.push(u+' -> ERROR '+e.message);}
+          }
+          log('SITEMAP 200 count='+ok200+'/'+locs.length+' bad='+JSON.stringify(bad));
+          check('CHECK4 sitemap-all-200',locs.length===42&&ok200===42,ok200+'/'+locs.length);
+          function jpegDims(buf){let off=2;while(off<buf.length-9){if(buf[off]!==0xFF){off++;continue;}const marker=buf[off+1];if(marker>=0xC0&&marker<=0xCF&&marker!==0xC4&&marker!==0xC8&&marker!==0xCC){return{height:buf.readUInt16BE(off+5),width:buf.readUInt16BE(off+7)};}const len=buf.readUInt16BE(off+2);off+=2+len;}return null;}
+          for(const p of ['/assets/og-cover.jpg','/assets/og/zenoa-social-media-campaign.jpg']){
+            const r=await fetch(BASE+p);
+            const buf=Buffer.from(await r.arrayBuffer());
+            const dims=jpegDims(buf);
+            log('OG '+p+' status='+r.status+' bytes='+buf.length+' dims='+JSON.stringify(dims));
+            check('CHECK5 og '+p,r.status===200&&!!dims&&dims.width===1200&&dims.height===630,'status='+r.status+' dims='+JSON.stringify(dims));
+          }
+          log('VERIFY_FAILS='+fails);
+          process.exit(fails?1:0);
+          EOF
+          node verify.mjs
+      - name: Remove temporary verify workflow
+        if: always()
+        shell: bash
+        run: |
+          rm -f .github/workflows/verify-live.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- .github/workflows/verify-live.yml
+          if git diff --cached --quiet; then
+            echo "No cleanup commit needed"
+          else
+            git commit -m "Remove temporary verify workflow"
+            git push origin HEAD:main
+            echo "Cleanup commit: $(git rev-parse HEAD)"
+          fi
