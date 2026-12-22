@@ -1697,3 +1697,18 @@ html[lang="ar"] [data-i="st1b"]{direction:ltr;unicode-bidi:isolate}
 @media (max-width:374px){
   .foot-nav{display:grid;grid-template-columns:repeat(3,auto);justify-content:center}
 }
+
+/* v2 text alignment consistency (Osama 2026-12-22): Arabic start=right, English start=left, site-wide.
+   Centered only: buttons, chips/stickers, filters, footer nav, hero stickers, polaroid caption. */
+body,.hero-copy,.sec-head,.svc-body,.card-meta,.step,.about,.pv-desc,.pv-case,.folder-note{text-align:start}
+.sec-head{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:14px}
+.sec-head p{text-align:start}
+.contact{text-align:start}
+.contact p{margin-inline:0}
+.contact .socials{justify-content:flex-start}
+.contact .sig-ink{margin-inline:0}
+.pv-cta{text-align:start}
+.pv-cta p{margin-inline:0}
+.pv-nav a,.pv-nav a:last-child{text-align:start}
+.stat,.stat:nth-child(3){text-align:start}
+.tools,.tags{justify-content:flex-start}
