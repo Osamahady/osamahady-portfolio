@@ -148,11 +148,11 @@ var LBL = {
   en:{back:"← Back to work",gallery:"Inside the <em>project</em>",behance:"Also on Behance ↗",
       ctaH:"Want work like this for your brand?",ctaP:"Tell me about your project on WhatsApp and we'll start with a first visual direction that fits your brand.",
       ctaBtn:"Start your project on WhatsApp →",prev:"Previous project",next:"Next project",
-      waText:function(t){return "Hi Osama, I saw your project \""+t+"\" on your website and I'd like something similar for my brand.";}},
+      waText:function(t){return "Hi Osama, I saw the "+t.split(" \u2014 ")[0]+" project on your site and I'd like to know more.";}},
   ar:{back:"رجوع للأعمال →",gallery:"من جوّه <em>المشروع</em>",behance:"المشروع على Behance كمان ↗",
       ctaH:"عايز شغل زي ده لبراندك؟",ctaP:"ابعتلي تفاصيل مشروعك على واتساب وهنبدأ بأول اتجاه بصري يليق ببراندك.",
       ctaBtn:"ابدأ مشروعك على واتساب ←",prev:"المشروع اللي قبله",next:"المشروع اللي بعده",
-      waText:function(t){return "أهلًا أسامة، شفت مشروع \""+t+"\" على موقعك وعايز حاجة شبهه لبراندي.";}}
+      waText:function(t){return "أهلاً أسامة، شفت مشروع "+t.split(" \u2014 ")[0]+" على موقعك وحابب أعرف أكتر.";}}
 };
 var DETAIL = {
 en:{
@@ -852,6 +852,9 @@ function renderProject(scrollTop){
       '<a href="#project/'+SLUGS[next]+'"><img src="'+effectiveCoverSrc(next)+'" alt="'+esc(t.projects[next].alt||t.projects[next].title)+'" loading="lazy" decoding="async"><span><small>'+esc(L.next)+'</small><b>'+esc(t.projects[next].title)+'</b></span></a>' +
     '</div>' +
     '</div>';
+  /* wa-project-links: header + mobile menu + in-page CTA all carry project name */
+  var waHref = "https://wa.me/201274963131?text=" + encodeURIComponent(L.waText(p.title));
+  document.querySelectorAll('a[href^="https://wa.me/"]').forEach(function(a){ a.href = waHref; });
   if (editMode){ bindEditList(idx); bindEditPanel(idx); }
   updateEditBar();
   if (scrollTop){ window.scrollTo({top:0,behavior:"instant"}); requestAnimationFrame(function(){ window.scrollTo({top:0,behavior:"instant"}); }); }
