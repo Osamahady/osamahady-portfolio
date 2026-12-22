@@ -1726,3 +1726,27 @@ html[lang="ar"] .btn,html[lang="ar"] .cta-wa{line-height:1.55;padding-block:12px
   html[lang="ar"] .hero-cta .btn{padding-block:11px}
   .contact .btn-ink,.pv-cta .btn{justify-content:center;align-items:center;text-align:center}
 }
+
+/* final batch (Osama 2026-12-22): EN role highlight line, desktop restore, 2GO cover */
+html[lang="en"] .role b{margin-inline:0}
+@media (max-width:900px){
+  html[lang="en"] .role{font-size:min(20px,5.1vw);line-height:1.62;text-wrap:pretty}
+  .sec-head{flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:14px}
+  .contact{text-align:start}
+  .contact h2{text-align:start}
+  .contact p{margin-inline:0}
+  .contact .socials{justify-content:flex-start}
+  .contact .sig-ink{margin-inline:0}
+}
+@media (min-width:901px){
+  .sec-head{flex-direction:row;align-items:end;justify-content:space-between;gap:24px}
+  .contact{text-align:center}
+  .contact h2{text-align:center}
+  .contact p{margin-inline:auto}
+  .contact .socials{justify-content:center}
+  .contact .sig-ink{margin-inline:auto}
+}
+@media (max-width:640px){
+  .card[href*="2go-travel"] .cover{background:var(--paper,#fff8e7)}
+  .card[href*="2go-travel"] .cover img{object-fit:contain;object-position:50% 50%}
+}

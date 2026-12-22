@@ -4,7 +4,7 @@
       "title_ar": "MYND — أبعد من مجرد موقع",
       "title_en": "MYND — Beyond the Website",
       "category": "social",
-      "cover": "/assets/uploads/mynd-campaign-cover.jpg",
+      "cover": "/assets/uploads/mynd-campaign-cover.webp",
       "gallery": [
         {
           "image": "/assets/uploads/mynd-campaign-01.jpg"
@@ -48,64 +48,64 @@
       "title_ar": "بيست أوف ماركتس — سوشيال ميديا سوبر ماركت",
       "title_en": "Best of Markets — Supermarket Social Media",
       "category": "social",
-      "cover": "/assets/uploads/best-of-markets-cover.jpg",
+      "cover": "/assets/uploads/best-of-markets-cover.webp",
       "gallery": [
         {
-          "image": "/assets/uploads/best-of-markets-01.jpg"
+          "image": "/assets/uploads/best-of-markets-01.webp"
         },
         {
-          "image": "/assets/uploads/best-of-markets-02.jpg"
+          "image": "/assets/uploads/best-of-markets-02.webp"
         },
         {
-          "image": "/assets/uploads/best-of-markets-03.jpg"
+          "image": "/assets/uploads/best-of-markets-03.webp"
         },
         {
-          "image": "/assets/uploads/best-of-markets-04.jpg"
+          "image": "/assets/uploads/best-of-markets-04.webp"
         },
         {
-          "image": "/assets/uploads/best-of-markets-05.jpg"
+          "image": "/assets/uploads/best-of-markets-05.webp"
         },
         {
-          "image": "/assets/uploads/best-of-markets-06.jpg"
+          "image": "/assets/uploads/best-of-markets-06.webp"
         },
         {
-          "image": "/assets/uploads/best-of-markets-07.jpg"
+          "image": "/assets/uploads/best-of-markets-07.webp"
         },
         {
-          "image": "/assets/uploads/best-of-markets-08.jpg"
+          "image": "/assets/uploads/best-of-markets-08.webp"
         },
         {
-          "image": "/assets/uploads/best-of-markets-09.jpg"
+          "image": "/assets/uploads/best-of-markets-09.webp"
         },
         {
-          "image": "/assets/uploads/best-of-markets-10.jpg"
+          "image": "/assets/uploads/best-of-markets-10.webp"
         },
         {
-          "image": "/assets/uploads/best-of-markets-11.jpg"
+          "image": "/assets/uploads/best-of-markets-11.webp"
         },
         {
-          "image": "/assets/uploads/best-of-markets-12.jpg"
+          "image": "/assets/uploads/best-of-markets-12.webp"
         },
         {
-          "image": "/assets/uploads/best-of-markets-13.jpg"
+          "image": "/assets/uploads/best-of-markets-13.png"
         },
         {
-          "image": "/assets/uploads/best-of-markets-14.jpg"
+          "image": "/assets/uploads/best-of-markets-14.webp"
         },
         {
-          "image": "/assets/uploads/best-of-markets-15.jpg"
+          "image": "/assets/uploads/best-of-markets-15.webp"
         },
         {
-          "image": "/assets/uploads/best-of-markets-16.jpg"
+          "image": "/assets/uploads/best-of-markets-16.webp"
         },
         {
-          "image": "/assets/uploads/best-of-markets-17.jpg"
+          "image": "/assets/uploads/best-of-markets-17.png"
         },
         {
-          "image": "/assets/uploads/best-of-markets-18.jpg"
+          "image": "/assets/uploads/best-of-markets-18.png"
         },
         {
-          "image": "/assets/uploads/best-of-markets-19.jpg"
+          "image": "/assets/uploads/best-of-markets-19.webp"
         }
       ],
       "desc_ar": "تصميمات سوشيال ميديا ترويجية بالعربي لسوبر ماركت بيست أوف ماركتس في العراق — عروض منتجات وحملات توصيل وبوستات إعلانية متجمعة في مشروع واحد.",
@@ -178,43 +178,43 @@
       "title_ar": "إسكندرية — إنفوجرافيك مدينة",
       "title_en": "Alexandria — City Infographic",
       "category": "infographic",
-      "cover": "/assets/uploads/alexandria-infographic-cover.jpg",
+      "cover": "/assets/uploads/alexandria-infographic-cover.webp",
       "gallery": [
         {
-          "image": "/assets/uploads/alexandria-infographic-01.jpg"
+          "image": "/assets/uploads/alexandria-infographic-01.webp"
         },
         {
-          "image": "/assets/uploads/alexandria-infographic-02.jpg"
+          "image": "/assets/uploads/alexandria-infographic-02.webp"
         },
         {
-          "image": "/assets/uploads/alexandria-infographic-03.jpg"
+          "image": "/assets/uploads/alexandria-infographic-03.webp"
         },
         {
-          "image": "/assets/uploads/alexandria-infographic-04.jpg"
+          "image": "/assets/uploads/alexandria-infographic-04.webp"
         },
         {
-          "image": "/assets/uploads/alexandria-infographic-05.jpg"
+          "image": "/assets/uploads/alexandria-infographic-05.webp"
         },
         {
-          "image": "/assets/uploads/alexandria-infographic-06.jpg"
+          "image": "/assets/uploads/alexandria-infographic-06.webp"
         },
         {
-          "image": "/assets/uploads/alexandria-infographic-07.jpg"
+          "image": "/assets/uploads/alexandria-infographic-07.webp"
         },
         {
-          "image": "/assets/uploads/alexandria-infographic-08.jpg"
+          "image": "/assets/uploads/alexandria-infographic-08.webp"
         },
         {
-          "image": "/assets/uploads/alexandria-infographic-09.jpg"
+          "image": "/assets/uploads/alexandria-infographic-09.webp"
         },
         {
-          "image": "/assets/uploads/alexandria-infographic-10.jpg"
+          "image": "/assets/uploads/alexandria-infographic-10.webp"
         },
         {
-          "image": "/assets/uploads/alexandria-infographic-11.jpg"
+          "image": "/assets/uploads/alexandria-infographic-11.webp"
         },
         {
-          "image": "/assets/uploads/alexandria-infographic-12.jpg"
+          "image": "/assets/uploads/alexandria-infographic-12.webp"
         }
       ],
       "desc_ar": "مشروع إنفوجرافيك عن مدينة إسكندرية، بيقدم معلومات المدينة برسومات وخرائط وتصميمات منظمة.",
@@ -225,40 +225,40 @@
       "title_ar": "زينوا — حملة سوشيال ميديا",
       "title_en": "Zenoa — Social Media Campaign",
       "category": "social",
-      "cover": "/assets/uploads/zenoa-campaign-cover.jpg",
+      "cover": "/assets/uploads/zenoa-campaign-cover.webp",
       "gallery": [
         {
-          "image": "/assets/uploads/zenoa-campaign-01.jpg"
+          "image": "/assets/uploads/zenoa-campaign-01.webp"
         },
         {
-          "image": "/assets/uploads/zenoa-campaign-02.jpg"
+          "image": "/assets/uploads/zenoa-campaign-02.webp"
         },
         {
-          "image": "/assets/uploads/zenoa-campaign-03.jpg"
+          "image": "/assets/uploads/zenoa-campaign-03.webp"
         },
         {
-          "image": "/assets/uploads/zenoa-campaign-04.jpg"
+          "image": "/assets/uploads/zenoa-campaign-04.webp"
         },
         {
-          "image": "/assets/uploads/zenoa-campaign-05.jpg"
+          "image": "/assets/uploads/zenoa-campaign-05.webp"
         },
         {
-          "image": "/assets/uploads/zenoa-campaign-06.jpg"
+          "image": "/assets/uploads/zenoa-campaign-06.webp"
         },
         {
-          "image": "/assets/uploads/zenoa-campaign-07.jpg"
+          "image": "/assets/uploads/zenoa-campaign-07.webp"
         },
         {
-          "image": "/assets/uploads/zenoa-campaign-08.jpg"
+          "image": "/assets/uploads/zenoa-campaign-08.webp"
         },
         {
-          "image": "/assets/uploads/zenoa-campaign-09.jpg"
+          "image": "/assets/uploads/zenoa-campaign-09.webp"
         },
         {
-          "image": "/assets/uploads/zenoa-campaign-10.jpg"
+          "image": "/assets/uploads/zenoa-campaign-10.webp"
         },
         {
-          "image": "/assets/uploads/zenoa-campaign-11.jpg"
+          "image": "/assets/uploads/zenoa-campaign-11.webp"
         }
       ],
       "desc_ar": "تصميم حملة سوشيال ميديا لوكالة زينوا للتسويق، بتصميمات ترويجية بالعربي وتواصل بصري ثابت للبراند.",
@@ -269,34 +269,34 @@
       "title_ar": "فيرست لاين — حملة سوشيال ميديا",
       "title_en": "First Line — Social Media Campaign",
       "category": "social",
-      "cover": "/assets/uploads/first-line-cover.jpg",
+      "cover": "/assets/uploads/first-line-cover.webp",
       "gallery": [
         {
-          "image": "/assets/uploads/first-line-01.jpg"
+          "image": "/assets/uploads/first-line-01.webp"
         },
         {
-          "image": "/assets/uploads/first-line-02.jpg"
+          "image": "/assets/uploads/first-line-02.webp"
         },
         {
-          "image": "/assets/uploads/first-line-03.jpg"
+          "image": "/assets/uploads/first-line-03.webp"
         },
         {
-          "image": "/assets/uploads/first-line-04.jpg"
+          "image": "/assets/uploads/first-line-04.webp"
         },
         {
-          "image": "/assets/uploads/first-line-05.jpg"
+          "image": "/assets/uploads/first-line-05.webp"
         },
         {
-          "image": "/assets/uploads/first-line-06.jpg"
+          "image": "/assets/uploads/first-line-06.webp"
         },
         {
-          "image": "/assets/uploads/first-line-07.jpg"
+          "image": "/assets/uploads/first-line-07.webp"
         },
         {
-          "image": "/assets/uploads/first-line-08.jpg"
+          "image": "/assets/uploads/first-line-08.webp"
         },
         {
-          "image": "/assets/uploads/first-line-09.jpg"
+          "image": "/assets/uploads/first-line-09.png"
         }
       ],
       "desc_ar": "تصميمات حملة سوشيال ميديا بالعربي لفيرست لاين في السعودية، بتصميمات ترويجية وإعلانية للبراند.",

@@ -65,7 +65,7 @@ en:{
   name:"Osama Hady", logoSub:"Graphic Designer · Alexandria",
   navServices:"Services", navWork:"Work", navProcess:"Process", navAbout:"About", navCta:"Start a project",
   kicker:"Available for new projects — Egypt & Gulf", h1a:"Osama", h1b:"Hady",
-  role:"Social media & brand identity designer turning brands into something <b>noticed and remembered</b>",
+  role:"<b>Social media & brand identity</b><br>for brands that want to be noticed and remembered.",
   sub:"I work with restaurants, cafés, startups and teachers: social media campaigns, Arabic logo & identity, and key visuals that fit your brand — from Alexandria, remote across Egypt and the Gulf.",
   cta1:"WhatsApp me →", cta2:"See my work",
   st1b:"3+", st1:"years of design experience", st2:"featured projects", st3b:"Egypt + Gulf", st3:"agency & freelance — remote",
@@ -819,7 +819,7 @@ function renderProject(scrollTop){
   var prev = (idx + SLUGS.length - 1) % SLUGS.length, next = (idx + 1) % SLUGS.length;
   var est = effectiveState(idx);
   syncMeta(p.title + " — " + (lang === "ar" ? "أسامة هادي، مصمم جرافيك" : "Osama Hady, Graphic Designer"),
-           p.desc, srcOf(est.cover), p.alt || p.title);
+           p.desc, "/assets/og/" + slug + ".jpg", p.alt || p.title);
   var coverItem = itemByFile(idx, est.cover);
   var shotFiles = est.order.filter(function(f){ return f !== est.cover && est.hidden.indexOf(f) < 0; });
   if (!shotFiles.length) shotFiles = [est.cover]; /* dashboard project without a gallery */
@@ -975,6 +975,8 @@ function render(){
   document.querySelectorAll("[data-i-html]").forEach(function(el){ el.innerHTML = t[el.getAttribute("data-i-html")] || ""; });
   var sp = document.getElementById("statProjects"); if (sp) sp.textContent = t.projects.length;
 
+  /* final-batch: project page — home sections stripped, header/footer only */
+  if (!document.getElementById("grid")) { if (currentProject !== null) renderProject(false); return; }
   var mq = t.marquee.map(function(w){return "<span>"+esc(w)+" ✦</span>";}).join("");
   document.getElementById("marquee").innerHTML = mq + mq;
 
