@@ -1,4 +1,339 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://osamahady.pages.dev/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://osamahady.pages.dev/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://osamahady.pages.dev/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://osamahady.pages.dev/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://osamahady.pages.dev/"/>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://osamahady.pages.dev/ar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://osamahady.pages.dev/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://osamahady.pages.dev/ar/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://osamahady.pages.dev/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://osamahady.pages.dev/work/ahmed-mowafi/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://osamahady.pages.dev/work/ahmed-mowafi/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://osamahady.pages.dev/ar/work/ahmed-mowafi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://osamahady.pages.dev/work/ahmed-mowafi/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://osamahady.pages.dev/ar/work/ahmed-mowafi/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://osamahady.pages.dev/work/ahmed-mowafi/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://osamahady.pages.dev/ar/work/ahmed-mowafi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://osamahady.pages.dev/work/ahmed-mowafi/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://osamahady.pages.dev/work/biology-simplified/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://osamahady.pages.dev/work/biology-simplified/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://osamahady.pages.dev/ar/work/biology-simplified/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://osamahady.pages.dev/work/biology-simplified/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://osamahady.pages.dev/ar/work/biology-simplified/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://osamahady.pages.dev/work/biology-simplified/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://osamahady.pages.dev/ar/work/biology-simplified/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://osamahady.pages.dev/work/biology-simplified/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://osamahady.pages.dev/work/mahashi/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://osamahady.pages.dev/work/mahashi/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://osamahady.pages.dev/ar/work/mahashi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://osamahady.pages.dev/work/mahashi/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://osamahady.pages.dev/ar/work/mahashi/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://osamahady.pages.dev/work/mahashi/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://osamahady.pages.dev/ar/work/mahashi/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://osamahady.pages.dev/work/mahashi/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://osamahady.pages.dev/work/khaloud-el-sheikh/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://osamahady.pages.dev/work/khaloud-el-sheikh/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://osamahady.pages.dev/ar/work/khaloud-el-sheikh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://osamahady.pages.dev/work/khaloud-el-sheikh/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://osamahady.pages.dev/ar/work/khaloud-el-sheikh/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://osamahady.pages.dev/work/khaloud-el-sheikh/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://osamahady.pages.dev/ar/work/khaloud-el-sheikh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://osamahady.pages.dev/work/khaloud-el-sheikh/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://osamahady.pages.dev/work/mynd/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://osamahady.pages.dev/work/mynd/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://osamahady.pages.dev/ar/work/mynd/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://osamahady.pages.dev/work/mynd/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://osamahady.pages.dev/ar/work/mynd/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://osamahady.pages.dev/work/mynd/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://osamahady.pages.dev/ar/work/mynd/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://osamahady.pages.dev/work/mynd/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://osamahady.pages.dev/work/soho-bites/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://osamahady.pages.dev/work/soho-bites/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://osamahady.pages.dev/ar/work/soho-bites/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://osamahady.pages.dev/work/soho-bites/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://osamahady.pages.dev/ar/work/soho-bites/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://osamahady.pages.dev/work/soho-bites/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://osamahady.pages.dev/ar/work/soho-bites/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://osamahady.pages.dev/work/soho-bites/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://osamahady.pages.dev/work/arabic-logo-collection/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://osamahady.pages.dev/work/arabic-logo-collection/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://osamahady.pages.dev/ar/work/arabic-logo-collection/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://osamahady.pages.dev/work/arabic-logo-collection/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://osamahady.pages.dev/ar/work/arabic-logo-collection/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://osamahady.pages.dev/work/arabic-logo-collection/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://osamahady.pages.dev/ar/work/arabic-logo-collection/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://osamahady.pages.dev/work/arabic-logo-collection/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://osamahady.pages.dev/work/2go-travel/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://osamahady.pages.dev/work/2go-travel/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://osamahady.pages.dev/ar/work/2go-travel/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://osamahady.pages.dev/work/2go-travel/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://osamahady.pages.dev/ar/work/2go-travel/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://osamahady.pages.dev/work/2go-travel/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://osamahady.pages.dev/ar/work/2go-travel/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://osamahady.pages.dev/work/2go-travel/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://osamahady.pages.dev/work/al-hamli-partners/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://osamahady.pages.dev/work/al-hamli-partners/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://osamahady.pages.dev/ar/work/al-hamli-partners/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://osamahady.pages.dev/work/al-hamli-partners/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://osamahady.pages.dev/ar/work/al-hamli-partners/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://osamahady.pages.dev/work/al-hamli-partners/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://osamahady.pages.dev/ar/work/al-hamli-partners/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://osamahady.pages.dev/work/al-hamli-partners/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://osamahady.pages.dev/work/school-advertising/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://osamahady.pages.dev/work/school-advertising/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://osamahady.pages.dev/ar/work/school-advertising/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://osamahady.pages.dev/work/school-advertising/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://osamahady.pages.dev/ar/work/school-advertising/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://osamahady.pages.dev/work/school-advertising/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://osamahady.pages.dev/ar/work/school-advertising/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://osamahady.pages.dev/work/school-advertising/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://osamahady.pages.dev/work/infographic/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://osamahady.pages.dev/work/infographic/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://osamahady.pages.dev/ar/work/infographic/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://osamahady.pages.dev/work/infographic/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://osamahady.pages.dev/ar/work/infographic/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://osamahady.pages.dev/work/infographic/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://osamahady.pages.dev/ar/work/infographic/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://osamahady.pages.dev/work/infographic/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://osamahady.pages.dev/work/mynd-beyond-the-website/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://osamahady.pages.dev/work/mynd-beyond-the-website/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://osamahady.pages.dev/ar/work/mynd-beyond-the-website/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://osamahady.pages.dev/work/mynd-beyond-the-website/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://osamahady.pages.dev/ar/work/mynd-beyond-the-website/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://osamahady.pages.dev/work/mynd-beyond-the-website/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://osamahady.pages.dev/ar/work/mynd-beyond-the-website/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://osamahady.pages.dev/work/mynd-beyond-the-website/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://osamahady.pages.dev/work/best-of-markets-supermarket-social-media/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://osamahady.pages.dev/work/best-of-markets-supermarket-social-media/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://osamahady.pages.dev/ar/work/best-of-markets-supermarket-social-media/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://osamahady.pages.dev/work/best-of-markets-supermarket-social-media/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://osamahady.pages.dev/ar/work/best-of-markets-supermarket-social-media/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://osamahady.pages.dev/work/best-of-markets-supermarket-social-media/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://osamahady.pages.dev/ar/work/best-of-markets-supermarket-social-media/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://osamahady.pages.dev/work/best-of-markets-supermarket-social-media/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://osamahady.pages.dev/work/egyptian-food-in-uae-social-media-campaign/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://osamahady.pages.dev/work/egyptian-food-in-uae-social-media-campaign/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://osamahady.pages.dev/ar/work/egyptian-food-in-uae-social-media-campaign/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://osamahady.pages.dev/work/egyptian-food-in-uae-social-media-campaign/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://osamahady.pages.dev/ar/work/egyptian-food-in-uae-social-media-campaign/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://osamahady.pages.dev/work/egyptian-food-in-uae-social-media-campaign/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://osamahady.pages.dev/ar/work/egyptian-food-in-uae-social-media-campaign/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://osamahady.pages.dev/work/egyptian-food-in-uae-social-media-campaign/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://osamahady.pages.dev/work/alexandria-city-infographic/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://osamahady.pages.dev/work/alexandria-city-infographic/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://osamahady.pages.dev/ar/work/alexandria-city-infographic/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://osamahady.pages.dev/work/alexandria-city-infographic/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://osamahady.pages.dev/ar/work/alexandria-city-infographic/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://osamahady.pages.dev/work/alexandria-city-infographic/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://osamahady.pages.dev/ar/work/alexandria-city-infographic/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://osamahady.pages.dev/work/alexandria-city-infographic/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://osamahady.pages.dev/work/zenoa-social-media-campaign/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://osamahady.pages.dev/work/zenoa-social-media-campaign/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://osamahady.pages.dev/ar/work/zenoa-social-media-campaign/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://osamahady.pages.dev/work/zenoa-social-media-campaign/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://osamahady.pages.dev/ar/work/zenoa-social-media-campaign/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://osamahady.pages.dev/work/zenoa-social-media-campaign/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://osamahady.pages.dev/ar/work/zenoa-social-media-campaign/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://osamahady.pages.dev/work/zenoa-social-media-campaign/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://osamahady.pages.dev/work/first-line-social-media-campaign/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://osamahady.pages.dev/work/first-line-social-media-campaign/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://osamahady.pages.dev/ar/work/first-line-social-media-campaign/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://osamahady.pages.dev/work/first-line-social-media-campaign/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://osamahady.pages.dev/ar/work/first-line-social-media-campaign/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://osamahady.pages.dev/work/first-line-social-media-campaign/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://osamahady.pages.dev/ar/work/first-line-social-media-campaign/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://osamahady.pages.dev/work/first-line-social-media-campaign/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://osamahady.pages.dev/work/clas-man-barbershop-social-media/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://osamahady.pages.dev/work/clas-man-barbershop-social-media/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://osamahady.pages.dev/ar/work/clas-man-barbershop-social-media/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://osamahady.pages.dev/work/clas-man-barbershop-social-media/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://osamahady.pages.dev/ar/work/clas-man-barbershop-social-media/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://osamahady.pages.dev/work/clas-man-barbershop-social-media/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://osamahady.pages.dev/ar/work/clas-man-barbershop-social-media/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://osamahady.pages.dev/work/clas-man-barbershop-social-media/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://osamahady.pages.dev/work/travel-umrah-offers-social-media-designs/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://osamahady.pages.dev/work/travel-umrah-offers-social-media-designs/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://osamahady.pages.dev/ar/work/travel-umrah-offers-social-media-designs/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://osamahady.pages.dev/work/travel-umrah-offers-social-media-designs/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://osamahady.pages.dev/ar/work/travel-umrah-offers-social-media-designs/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://osamahady.pages.dev/work/travel-umrah-offers-social-media-designs/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://osamahady.pages.dev/ar/work/travel-umrah-offers-social-media-designs/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://osamahady.pages.dev/work/travel-umrah-offers-social-media-designs/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://osamahady.pages.dev/work/orman-garden-visual-identity/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://osamahady.pages.dev/work/orman-garden-visual-identity/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://osamahady.pages.dev/ar/work/orman-garden-visual-identity/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://osamahady.pages.dev/work/orman-garden-visual-identity/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://osamahady.pages.dev/ar/work/orman-garden-visual-identity/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://osamahady.pages.dev/work/orman-garden-visual-identity/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://osamahady.pages.dev/ar/work/orman-garden-visual-identity/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://osamahady.pages.dev/work/orman-garden-visual-identity/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>
