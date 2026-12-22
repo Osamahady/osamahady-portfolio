@@ -1,0 +1,78 @@
+name: Publish text alignment fix (temporary)
+
+"on":
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/publish-align.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-text-alignment
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Download zip and overlay onto repo root
+        shell: bash
+        run: |
+          set -euo pipefail
+          ZIP_URL="https://muse.ai/files/1610098905510231/1910736733415225/2gs24ulcpnfdpdu76stqnmnq/portfolio-v2-align.zip"
+          curl -fL --retry 3 --retry-delay 5 -o /tmp/portfolio-v2-align.zip "$ZIP_URL"
+          ls -lh /tmp/portfolio-v2-align.zip
+          rm -rf /tmp/v2
+          mkdir -p /tmp/v2
+          unzip -q /tmp/portfolio-v2-align.zip -d /tmp/v2
+          SRC="/tmp/v2/portfolio-cloudflare-v2"
+          echo "Zip contents (top levels):"
+          find /tmp/v2 -maxdepth 3 -print | sort | head -n 200
+          test -d "$SRC"
+          echo "Files in zip tree: $(find "$SRC" -type f | wc -l | tr -d ' ')"
+          if [ -d "$SRC/assets/uploads" ]; then echo "NOTE: zip contains assets/uploads - it will be excluded by rsync"; fi
+          UPLOADS_BEFORE="$(find assets/uploads -type f | wc -l | tr -d ' ')"
+          echo "assets/uploads files before: $UPLOADS_BEFORE"
+          REPO_PROJECTS_TS="$(git log -1 --format=%ct -- content/projects.json || echo 0)"
+          ZIP_PROJECTS_TS="$(python3 -c "import zipfile,calendar; z=zipfile.ZipFile('/tmp/portfolio-v2-align.zip'); print(calendar.timegm(z.getinfo('portfolio-cloudflare-v2/content/projects.json').date_time+(0,0,0)) if 'portfolio-cloudflare-v2/content/projects.json' in z.namelist() else 0)")"
+          echo "content/projects.json repo commit ts: $REPO_PROJECTS_TS"
+          echo "content/projects.json zip entry ts: $ZIP_PROJECTS_TS"
+          date -u -d "@$REPO_PROJECTS_TS" || true
+          if [ "$ZIP_PROJECTS_TS" -gt 0 ]; then date -u -d "@$ZIP_PROJECTS_TS" || true; fi
+          if [ -f content/projects.json ]; then cp content/projects.json /tmp/projects.json.existing; fi
+          rsync -a --exclude 'assets/uploads/' "$SRC"/ ./
+          if [ -f /tmp/projects.json.existing ] && [ "$REPO_PROJECTS_TS" -gt "$ZIP_PROJECTS_TS" ]; then
+            cp /tmp/projects.json.existing content/projects.json
+            echo "Preserved existing content/projects.json (newer than zip or absent from zip)"
+          else
+            echo "Using content/projects.json from zip (not older than repo)"
+          fi
+          UPLOADS_AFTER="$(find assets/uploads -type f | wc -l | tr -d ' ')"
+          echo "assets/uploads files after: $UPLOADS_AFTER"
+          if [ "$UPLOADS_AFTER" -lt "$UPLOADS_BEFORE" ]; then echo "ERROR: uploads decreased"; exit 1; fi
+          ls -lh index.html
+          rm -f .github/workflows/publish-align.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          echo "Staged changes:"
+          git diff --cached --name-status | head -n 300
+          if git diff --cached --diff-filter=D --name-only | grep -q '^assets/uploads/'; then
+            echo "ERROR: staged deletion under assets/uploads - aborting"
+            exit 1
+          fi
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+            exit 0
+          fi
+          git diff --cached --stat | tail -n 20
+          git commit -m "Publish text alignment fix"
+          git push origin HEAD:main
+          echo "Published commit: $(git rev-parse HEAD)"
