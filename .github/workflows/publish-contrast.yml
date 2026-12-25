@@ -1,0 +1,29 @@
+name: Temporary publish contrast fix
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract approved site files and clean up
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/bundle
+          unzip -q portfolio-publish-2026-12-25-contrast-fix.zip -d /tmp/bundle
+          SRC=/tmp/bundle/portfolio-publish-2026-12-25-contrast-fix
+          for f in index.html ar/index.html services/index.html about/index.html contact/index.html ar/services/index.html ar/about/index.html ar/contact/index.html assets/site.css; do
+            test -f "$SRC/$f"
+            mkdir -p "$(dirname "$f")"
+            cp "$SRC/$f" "$f"
+          done
+          grep -q 'site.css?v=2026-12-25-contrast2' about/index.html
+          rm -f portfolio-publish-2026-12-25-contrast-fix.zip .github/workflows/publish-contrast.yml
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add index.html ar/index.html services/index.html about/index.html contact/index.html ar/services/index.html ar/about/index.html ar/contact/index.html assets/site.css portfolio-publish-2026-12-25-contrast-fix.zip .github/workflows/publish-contrast.yml
+          git status --short
+          git diff --cached --name-status
+          git commit -m 'Fix contrast on Services/About/Contact pages and cache-bust stylesheet'
+          git push
