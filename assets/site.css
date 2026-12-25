@@ -168,9 +168,10 @@ section{padding:88px 0}
 .contact{background:var(--lime);color:var(--ink);border-radius:44px 44px 0 0;text-align:center;padding:92px 0 70px}
 .contact h2{margin:0;font-size:clamp(46px,9vw,104px);font-weight:900;line-height:1.08}
 .contact p{font-size:18px;font-weight:600;margin:18px auto 34px;max-width:52ch;line-height:1.85}
+.btn-ink{background:var(--ink);color:var(--lime)}
 .contact .btn-ink{background:var(--ink);color:var(--lime);font-size:17px;padding:18px 38px}
 .socials{display:flex;flex-wrap:wrap;gap:11px;justify-content:center;margin-top:38px}
-.socials a{border:1.5px solid rgba(11,21,38,.4);font-weight:800;font-size:14.5px;padding:12px 22px;border-radius:999px;transition:.2s}
+.socials a{color:var(--ink);border:1.5px solid rgba(11,21,38,.4);font-weight:800;font-size:14.5px;padding:12px 22px;border-radius:999px;transition:.2s}
 .socials a:hover{background:var(--ink);color:var(--lime)}
 footer{background:var(--lime);color:rgba(11,21,38,.72);text-align:center;padding:0 20px 34px;font-size:13.5px;font-weight:600}
 
@@ -269,7 +270,7 @@ body{background-image:radial-gradient(rgba(218,255,121,.07) 1.6px,transparent 1.
 .contact{border-radius:0;padding-top:126px;background-color:var(--lime);
   background-image:radial-gradient(rgba(16,28,54,.12) 1.7px,transparent 1.8px);background-size:24px 24px}
 .contact .btn-ink{box-shadow:6px 6px 0 rgba(11,21,38,.35)}
-.socials a{background:var(--paper);border:2.5px solid var(--ink);box-shadow:4px 4px 0 rgba(11,21,38,.85);transform:rotate(-1deg)}
+.socials a{background:var(--paper);color:var(--ink);border:2.5px solid var(--ink);box-shadow:4px 4px 0 rgba(11,21,38,.85);transform:rotate(-1deg)}
 .socials a:nth-child(even){transform:rotate(1.1deg)}
 .socials a:hover{background:var(--ink);color:var(--lime)}
 .lang{border:2px solid rgba(247,248,242,.35)}
@@ -1810,15 +1811,18 @@ html[lang="en"] .role b{margin-inline:0}
 .pg-contact-card small{display:block;font-weight:800;font-size:12.5px;color:var(--royal);margin-bottom:7px}
 .pg-contact-card b{font-size:18px;line-height:1.55;word-break:break-word}
 .pg-contact-card:hover{background:var(--lime)}
-.pg-cta{margin-top:70px;background:var(--lime);color:var(--ink);border:3px solid var(--ink);
+.pg-cta{margin-top:70px;background:var(--navy);color:var(--white);border:3px solid var(--lime);
   border-radius:10px 34px 12px 30px;box-shadow:8px 8px 0 rgba(0,0,0,.45);transform:rotate(-.5deg);
   padding:44px 36px;text-align:center;
-  background-image:radial-gradient(rgba(16,28,54,.12) 1.7px,transparent 1.8px);background-size:24px 24px}
+  background-image:radial-gradient(rgba(218,255,121,.1) 1.7px,transparent 1.8px);background-size:24px 24px}
 .pg-cta h2{margin:0;font-size:clamp(30px,5vw,52px);font-weight:900;line-height:1.25}
-.pg-cta p{margin:14px auto 26px;max-width:52ch;font-weight:600;line-height:1.9;font-size:16.5px}
-.pg-cta .btn-ink{background:var(--ink);color:var(--lime);box-shadow:6px 6px 0 rgba(11,21,38,.35)}
+.pg-cta p{margin:14px auto 26px;max-width:52ch;font-weight:600;line-height:1.9;font-size:16.5px;color:#d7deef}
+.pg-cta .btn-ink{background:var(--lime);color:var(--ink);font-size:17px;padding:18px 38px;box-shadow:6px 6px 0 rgba(0,0,0,.45)}
 .pg-cta .sig{margin:28px auto 0;display:block}
-.pg-cta .foot-logo{margin:22px auto 0}
+.pg-cta .sig,.sig-light{filter:invert(88%) sepia(38%) saturate(620%) hue-rotate(28deg) brightness(1.12)}
+.sig-chip{background:var(--paper);border:2.5px solid var(--ink);border-radius:6px 18px 8px 16px;
+  padding:12px 18px;box-shadow:5px 5px 0 rgba(0,0,0,.4);transform:rotate(-1.2deg)}
+.pg-cta .foot-logo{margin:22px auto 0;background:var(--lime);border:2.5px solid var(--ink);border-radius:16px;padding:10px 16px;width:140px;height:auto;box-shadow:4px 4px 0 rgba(0,0,0,.4)}
 .pg-cta .socials{margin-top:26px}
 html[lang="ar"] .pg-title{line-height:1.55}
 html[lang="ar"] .pg-intro,html[lang="ar"] .pg-card p,html[lang="ar"] .pg-sec-p{line-height:2.1}
@@ -1832,6 +1836,7 @@ html[lang="ar"] .pg-contact-card b{line-height:1.8}
   .pg-grid,.pg-about{grid-template-columns:1fr}
   .pg-contact-grid{grid-template-columns:1fr 1fr}
   .pg-cta{padding:36px 22px}
+  .pg-cta .btn-ink{font-size:15px;padding:16px 18px;max-width:100%;text-align:center;justify-content:center}
   main>.pg-main{order:1}
 }
 @media (max-width:520px){.pg-contact-grid{grid-template-columns:1fr}}
