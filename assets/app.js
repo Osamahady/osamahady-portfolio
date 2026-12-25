@@ -689,6 +689,7 @@ function importFromText(text){
   }
 }
 function bindEditChrome(){
+  if (!document.getElementById("edExitBtn")) return; /* standalone pages: no edit chrome */
   syncAdminUI();
   document.getElementById("edExitBtn").addEventListener("click", exitEditMode);
   document.getElementById("edForgetBtn").addEventListener("click", forgetAdmin);
@@ -874,7 +875,7 @@ function closeProject(targetHash){
   document.body.classList.remove("in-project");
   if (gridDirty){ gridDirty = false; gridKey = ""; render(); }
   updateEditBar();
-  syncMeta(T[lang].title, T[lang].desc, HERO_IMG, T[lang].heroAlt);
+  syncMeta(window.PAGE_TITLE || T[lang].title, window.PAGE_DESC || T[lang].desc, HERO_IMG, T[lang].heroAlt);
   if (targetHash && targetHash.length > 1){
     var el = null;
     try { el = document.querySelector(targetHash); } catch(e){}
@@ -968,7 +969,7 @@ function render(){
   var t = T[lang];
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-  syncMeta(t.title, t.desc, HERO_IMG, t.heroAlt);
+  syncMeta(window.PAGE_TITLE || t.title, window.PAGE_DESC || t.desc, HERO_IMG, t.heroAlt);
   setMeta("metaKeywords", t.keywords);
   var hi = document.getElementById("heroImg"); if (hi) hi.alt = t.heroAlt;
   var ai = document.getElementById("aboutImg"); if (ai) ai.alt = t.aboutAlt;
