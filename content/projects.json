@@ -1071,6 +1071,70 @@
       "behance": "https://www.behance.net/gallery/255992963/MYND-Beyond-the-Website-Digital-Presence-Campaign"
     },
     {
+      "slug": "egyptian-food-in-uae-social-media-campaign",
+      "visible": true,
+      "title_ar": "أكل مصري في الإمارات — حملة سوشيال ميديا",
+      "title_en": "Egyptian Food in UAE — Social Media Campaign",
+      "category": "social",
+      "cover": "/assets/uploads/egyptian-food-uae-cover.jpg",
+      "gallery": [
+        {
+          "image": "/assets/uploads/egyptian-food-uae-01.jpg"
+        },
+        {
+          "image": "/assets/uploads/egyptian-food-uae-02.jpg"
+        },
+        {
+          "image": "/assets/uploads/egyptian-food-uae-03.jpg"
+        },
+        {
+          "image": "/assets/uploads/egyptian-food-uae-04.jpg"
+        },
+        {
+          "image": "/assets/uploads/egyptian-food-uae-05.jpg"
+        },
+        {
+          "image": "/assets/uploads/egyptian-food-uae-06.jpg"
+        },
+        {
+          "image": "/assets/uploads/egyptian-food-uae-07.jpg"
+        },
+        {
+          "image": "/assets/uploads/egyptian-food-uae-08.jpg"
+        },
+        {
+          "image": "/assets/uploads/egyptian-food-uae-09.jpg"
+        },
+        {
+          "image": "/assets/uploads/egyptian-food-uae-10.jpg"
+        },
+        {
+          "image": "/assets/uploads/egyptian-food-uae-11.jpg"
+        },
+        {
+          "image": "/assets/uploads/egyptian-food-uae-12.jpg"
+        },
+        {
+          "image": "/assets/uploads/egyptian-food-uae-13.jpg"
+        },
+        {
+          "image": "/assets/uploads/egyptian-food-uae-14.jpg"
+        },
+        {
+          "image": "/assets/uploads/egyptian-food-uae-15.jpg"
+        },
+        {
+          "image": "/assets/uploads/egyptian-food-uae-16.jpg"
+        },
+        {
+          "image": "/assets/uploads/egyptian-food-uae-17.jpg"
+        }
+      ],
+      "desc_ar": "تصميمات إعلانات أكل وحملة سوشيال ميديا لبراند أكل مصري في الإمارات، بتكوينات شهية وتصميمات ترويجية بالعربي.",
+      "desc_en": "Food advertising and social media campaign visuals for an Egyptian food brand in the UAE, with appetite-driven compositions and Arabic promotional layouts.",
+      "behance": "https://www.behance.net/gallery/244662187/Food-Advertising-Social-Media-Campaign-Design"
+    },
+    {
       "slug": "zaz-burger",
       "visible": true,
       "title_ar": "ZAZ Burger — سوشيال ميديا مطعم",
@@ -1439,70 +1503,6 @@
       "desc_ar": "تصميمات سوشيال ميديا ترويجية بالعربي لسوبر ماركت بيست أوف ماركتس في العراق — عروض منتجات وحملات توصيل وبوستات إعلانية متجمعة في مشروع واحد.",
       "desc_en": "Arabic promotional social media designs for Best of Markets, an Iraqi supermarket — product offers, delivery campaigns and advertising posts collected in one project.",
       "behance": "https://www.behance.net/gallery/229699285/Supermarket-Social-Media-Design"
-    },
-    {
-      "slug": "egyptian-food-in-uae-social-media-campaign",
-      "visible": true,
-      "title_ar": "أكل مصري في الإمارات — حملة سوشيال ميديا",
-      "title_en": "Egyptian Food in UAE — Social Media Campaign",
-      "category": "social",
-      "cover": "/assets/uploads/egyptian-food-uae-cover.jpg",
-      "gallery": [
-        {
-          "image": "/assets/uploads/egyptian-food-uae-01.jpg"
-        },
-        {
-          "image": "/assets/uploads/egyptian-food-uae-02.jpg"
-        },
-        {
-          "image": "/assets/uploads/egyptian-food-uae-03.jpg"
-        },
-        {
-          "image": "/assets/uploads/egyptian-food-uae-04.jpg"
-        },
-        {
-          "image": "/assets/uploads/egyptian-food-uae-05.jpg"
-        },
-        {
-          "image": "/assets/uploads/egyptian-food-uae-06.jpg"
-        },
-        {
-          "image": "/assets/uploads/egyptian-food-uae-07.jpg"
-        },
-        {
-          "image": "/assets/uploads/egyptian-food-uae-08.jpg"
-        },
-        {
-          "image": "/assets/uploads/egyptian-food-uae-09.jpg"
-        },
-        {
-          "image": "/assets/uploads/egyptian-food-uae-10.jpg"
-        },
-        {
-          "image": "/assets/uploads/egyptian-food-uae-11.jpg"
-        },
-        {
-          "image": "/assets/uploads/egyptian-food-uae-12.jpg"
-        },
-        {
-          "image": "/assets/uploads/egyptian-food-uae-13.jpg"
-        },
-        {
-          "image": "/assets/uploads/egyptian-food-uae-14.jpg"
-        },
-        {
-          "image": "/assets/uploads/egyptian-food-uae-15.jpg"
-        },
-        {
-          "image": "/assets/uploads/egyptian-food-uae-16.jpg"
-        },
-        {
-          "image": "/assets/uploads/egyptian-food-uae-17.jpg"
-        }
-      ],
-      "desc_ar": "تصميمات إعلانات أكل وحملة سوشيال ميديا لبراند أكل مصري في الإمارات، بتكوينات شهية وتصميمات ترويجية بالعربي.",
-      "desc_en": "Food advertising and social media campaign visuals for an Egyptian food brand in the UAE, with appetite-driven compositions and Arabic promotional layouts.",
-      "behance": "https://www.behance.net/gallery/244662187/Food-Advertising-Social-Media-Campaign-Design"
     },
     {
       "slug": "alexandria-city-infographic",
