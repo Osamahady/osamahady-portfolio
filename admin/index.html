@@ -26,11 +26,16 @@ label{font-weight:700;display:block}input,select,textarea{width:100%;margin-top:
 .badge.off{background:#101C36;color:#FFF8E7}
 #listStatus{font-weight:700;margin:0 0 14px;line-height:1.9}
 #list{display:flex;flex-direction:column;gap:10px}
-.proj{cursor:default}.proj.dragging{opacity:.5;outline:3px dashed #101C36}
+.proj{cursor:grab;user-select:none;-webkit-user-select:none}.proj img{-webkit-user-drag:none;pointer-events:none}
+.proj.dragging{cursor:grabbing;outline:3px solid #101C36;box-shadow:0 18px 40px #0009;z-index:50;opacity:.97}
+.proj-placeholder{border:3px dashed #DAFF79;border-radius:18px;background:#ffffff14}
+body.dragging-active{cursor:grabbing}body.dragging-active *{cursor:grabbing!important}
 .proj .move{display:flex;flex-direction:column;gap:6px}
 .proj .move button{width:56px;height:48px;font-size:24px;background:#101C36;color:#DAFF79;border-radius:14px;padding:0}
 .proj .move button:disabled{background:#ccc;color:#666}
-.proj .drag{font-size:26px;cursor:grab;touch-action:none;padding:10px 4px;user-select:none;-webkit-user-select:none}
+.proj .drag{flex:0 0 64px;min-height:96px;align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:#DAFF79;color:#101C36;border:2px dashed #101C36;border-radius:14px;font-size:15px;font-weight:900;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.proj .drag .dots{font-size:30px;line-height:1}
+@media(max-width:700px){.proj .drag{flex-basis:56px}}
 #toast{position:fixed;bottom:18px;right:18px;left:18px;max-width:520px;margin:auto;background:#DAFF79;color:#101C36;font-weight:900;border-radius:16px;padding:16px 20px;text-align:center;box-shadow:0 10px 30px #0008;z-index:99;display:none}
 #toast.err{background:#ffb3b3}
 @media(max-width:700px){form{grid-template-columns:1fr}.proj img{width:70px;height:56px}.proj .move button{width:52px;height:52px}}
@@ -65,7 +70,7 @@ label{font-weight:700;display:block}input,select,textarea{width:100%;margin-top:
 
 <section><h2>كل المشاريع</h2>
 <p class="sub">كل مشاريع الموقع هنا بالترتيب اللي بتظهر بيه. اخفي أي مشروع أو اظهره، حرّكه فوق وتحت، أو احذفه خالص من الموقع. أي تغيير بيتحفظ على طول وبيبان في الموقع بعد حوالي دقيقة.</p>
-<p id="listStatus">سجل دخول عشان تشوفها وتديرها.</p><p class="sub">للتحريك: دوس الأسهم الكبيرة ↑ ↓ جنب المشروع، أو اسحب من علامة ⠿. الترتيب بيتحفظ لوحده.</p><div id="list"></div><div id="toast"></div></section>
+<p id="listStatus">سجل دخول عشان تشوفها وتديرها.</p><p class="sub">للتحريك: امسك المشروع بالماوس من أي حتة فيه (أو من زرار «اسحب» الأصفر) وشدّه فوق أو تحت وسيّبه في مكانه الجديد. الأسهم ↑ ↓ شغالة بردو. الترتيب بيتحفظ لوحده.</p><div id="list"></div><div id="toast"></div></section>
 </div>
 <script>
 const REPO='Osamahady/osamahady-portfolio';
@@ -134,7 +139,7 @@ function renderList(){
  projects.forEach((p,i)=>{
   const hidden=p.visible===false;
   const d=document.createElement('div');d.className='proj'+(hidden?' hidden-proj':'');d.dataset.slug=slugOf(p);
-  d.innerHTML='<div class="drag" title="اسحب للتحريك">⠿</div><img alt=""><div class="meta"><b></b><br><small></small> <span class="badge'+(hidden?' off':'')+'">'+(hidden?'مخفي':'ظاهر')+'</span><div class="acts"></div></div><div class="move"><button type="button" aria-label="فوق">↑</button><button type="button" aria-label="تحت">↓</button></div>';
+  d.innerHTML='<div class="drag" title="امسك واسحب فوق أو تحت"><span class="dots">⠿</span>اسحب</div><img alt=""><div class="meta"><b></b><br><small></small> <span class="badge'+(hidden?' off':'')+'">'+(hidden?'مخفي':'ظاهر')+'</span><div class="acts"></div></div><div class="move"><button type="button" aria-label="فوق">↑</button><button type="button" aria-label="تحت">↓</button></div>';
   d.querySelector('img').src=p.cover_card||p.cover;
   d.querySelector('b').textContent=(i+1)+'. '+(p.title_ar||p.title_en);
   d.querySelector('small').textContent=p.category;
@@ -145,23 +150,60 @@ function renderList(){
   const mk=(label,fn,cls)=>{const b=document.createElement('button');b.type='button';b.textContent=label;if(cls)b.className=cls;b.onclick=fn;acts.appendChild(b)};
   mk(hidden?'إظهار':'إخفاء',()=>mutate(ps=>{ps[i].visible=hidden?true:false},(hidden?'Show project: ':'Hide project: ')+(p.title_en||p.title_ar)));
   mk('حذف',()=>{if(confirm('تحذف «'+(p.title_ar||p.title_en)+'» من الموقع خالص؟'))mutate(ps=>{ps.splice(i,1)},'Remove project: '+(p.title_en||p.title_ar))},'del');
-  // drag with pointer (mouse+touch)
+  // drag: grab row anywhere (mouse) or big handle (mouse+touch), row follows pointer
   const handle=d.querySelector('.drag');
-  handle.addEventListener('pointerdown',e=>{
-   e.preventDefault();handle.setPointerCapture(e.pointerId);d.classList.add('dragging');
-   const onMove=ev=>{
+  d.addEventListener('pointerdown',e=>{
+   if(e.target.closest('button'))return;
+   const onHandle=!!e.target.closest('.drag');
+   if(e.pointerType==='touch'&&!onHandle)return; // touch scrolls page outside handle
+   if(e.button!==undefined&&e.button!==0)return;
+   const startY=e.clientY,rect=d.getBoundingClientRect();
+   let active=false,placeholder=null,scrollTimer=null,lastY=e.clientY;
+   const activate=()=>{
+    active=true;
+    placeholder=document.createElement('div');
+    placeholder.className='proj-placeholder';placeholder.style.height=rect.height+'px';
+    list.insertBefore(placeholder,d);
+    d.classList.add('dragging');document.body.classList.add('dragging-active');
+    Object.assign(d.style,{position:'fixed',left:rect.left+'px',top:rect.top+'px',width:rect.width+'px',margin:'0',pointerEvents:'none'});
+    try{d.setPointerCapture(e.pointerId)}catch(_){}
+    scrollTimer=setInterval(()=>{
+     const m=90;let dy=0;
+     if(lastY<m)dy=-14;else if(lastY>innerHeight-m)dy=14;
+     if(dy){scrollBy(0,dy);place(lastY)}
+    },16);
+   };
+   const place=y=>{
+    d.style.top=(rect.top+(y-startY))+'px';
     const els=[...list.querySelectorAll('.proj:not(.dragging)')];
-    const after=els.find(el=>ev.clientY<el.getBoundingClientRect().top+el.offsetHeight/2);
-    if(after)list.insertBefore(d,after);else list.appendChild(d);
+    const after=els.find(el=>y<el.getBoundingClientRect().top+el.offsetHeight/2);
+    if(after)list.insertBefore(placeholder,after);else list.appendChild(placeholder);
    };
-   const onUp=()=>{
-    handle.removeEventListener('pointermove',onMove);handle.removeEventListener('pointerup',onUp);
-    d.classList.remove('dragging');
+   const onMove=ev=>{
+    lastY=ev.clientY;
+    if(!active){if(Math.abs(ev.clientY-startY)<5)return;activate()}
+    ev.preventDefault();place(ev.clientY);
+   };
+   const finish=save=>{
+    removeEventListener('pointermove',onMove);
+    removeEventListener('pointerup',onUp);
+    removeEventListener('pointercancel',onCancel);
+    if(scrollTimer)clearInterval(scrollTimer);
+    if(!active)return;
+    list.insertBefore(d,placeholder);placeholder.remove();
+    d.classList.remove('dragging');document.body.classList.remove('dragging-active');
+    d.removeAttribute('style');
     const order=[...list.querySelectorAll('.proj')].map(el=>el.dataset.slug);
+    const before=projects.map(slugOf).join('|');
     projects.sort((a,b)=>order.indexOf(slugOf(a))-order.indexOf(slugOf(b)));
-    renderList();saveOrder('Reorder projects (drag)');
+    renderList();
+    if(save&&projects.map(slugOf).join('|')!==before)saveOrder('Reorder projects (drag)');
    };
-   handle.addEventListener('pointermove',onMove);handle.addEventListener('pointerup',onUp);
+   const onUp=()=>finish(true);
+   const onCancel=()=>finish(false);
+   addEventListener('pointermove',onMove,{passive:false});
+   addEventListener('pointerup',onUp);
+   addEventListener('pointercancel',onCancel);
   });
   list.appendChild(d);
  });
