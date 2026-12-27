@@ -1,0 +1,22 @@
+name: Publish Qalb El Sham
+on:
+  push:
+    paths:
+      - '.github/workflows/publish-qalb.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack and commit
+        run: |
+          unzip -o qalb-el-sham-publish.zip
+          rm -f qalb-el-sham-publish.zip README-PUBLISH-QALB.md .github/workflows/publish-qalb.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add Qalb El Sham project (EN+AR, 37 images, homepage cards, sitemap)"
+          git push
