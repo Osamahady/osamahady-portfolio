@@ -25,7 +25,15 @@ label{font-weight:700;display:block}input,select,textarea{width:100%;margin-top:
 .badge{display:inline-block;background:#DAFF79;color:#101C36;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:900}
 .badge.off{background:#101C36;color:#FFF8E7}
 #listStatus{font-weight:700;margin:0 0 14px;line-height:1.9}
-@media(max-width:700px){form{grid-template-columns:1fr}}
+#list{display:flex;flex-direction:column;gap:10px}
+.proj{cursor:default}.proj.dragging{opacity:.5;outline:3px dashed #101C36}
+.proj .move{display:flex;flex-direction:column;gap:6px}
+.proj .move button{width:56px;height:48px;font-size:24px;background:#101C36;color:#DAFF79;border-radius:14px;padding:0}
+.proj .move button:disabled{background:#ccc;color:#666}
+.proj .drag{font-size:26px;cursor:grab;touch-action:none;padding:10px 4px;user-select:none;-webkit-user-select:none}
+#toast{position:fixed;bottom:18px;right:18px;left:18px;max-width:520px;margin:auto;background:#DAFF79;color:#101C36;font-weight:900;border-radius:16px;padding:16px 20px;text-align:center;box-shadow:0 10px 30px #0008;z-index:99;display:none}
+#toast.err{background:#ffb3b3}
+@media(max-width:700px){form{grid-template-columns:1fr}.proj img{width:70px;height:56px}.proj .move button{width:52px;height:52px}}
 </style></head><body><div class="wrap" id="gate" style="text-align:center;padding-top:18vh">
 <div class="logo" style="display:inline-block">OH</div>
 <h1>داشبورد أسامة هادي</h1><p class="sub">الصفحة دي خاصة بصاحب الموقع بس.</p>
@@ -57,7 +65,7 @@ label{font-weight:700;display:block}input,select,textarea{width:100%;margin-top:
 
 <section><h2>كل المشاريع</h2>
 <p class="sub">كل مشاريع الموقع هنا بالترتيب اللي بتظهر بيه. اخفي أي مشروع أو اظهره، حرّكه فوق وتحت، أو احذفه خالص من الموقع. أي تغيير بيتحفظ على طول وبيبان في الموقع بعد حوالي دقيقة.</p>
-<p id="listStatus">سجل دخول عشان تشوفها وتديرها.</p><div class="grid" id="list"></div></section>
+<p id="listStatus">سجل دخول عشان تشوفها وتديرها.</p><p class="sub">للتحريك: دوس الأسهم الكبيرة ↑ ↓ جنب المشروع، أو اسحب من علامة ⠿. الترتيب بيتحفظ لوحده.</p><div id="list"></div><div id="toast"></div></section>
 </div>
 <script>
 const REPO='Osamahady/osamahady-portfolio';
@@ -89,36 +97,77 @@ async function saveProjects(data,sha,msg){
  await api('/contents/content/projects.json',{method:'PUT',body:JSON.stringify({message:msg,content:b64str(JSON.stringify(data,null,2)),sha,branch:'main'})});
 }
 function listStatus(t){$('#listStatus').textContent=t}
-async function mutate(fn,msg){
- listStatus('بحفظ...');
+let projects=[],saving=false,saveQueued=false;
+function toast(t,err){const el=$('#toast');el.textContent=t;el.className=err?'err':'';el.style.display='block';clearTimeout(el._t);el._t=setTimeout(()=>el.style.display='none',err?6000:3500)}
+const slugOf=p=>p.slug||p.title_en||p.title_ar;
+async function saveOrder(msg){
+ if(saving){saveQueued=true;return}
+ saving=true;toast('⏳ بحفظ الترتيب الجديد...');
  try{
   const cur=await getProjects();
-  fn(cur.data.projects);
+  const order=projects.map(slugOf);
+  const bySlug={};cur.data.projects.forEach(p=>bySlug[slugOf(p)]=p);
+  const merged=order.map(k=>bySlug[k]).filter(Boolean);
+  cur.data.projects.forEach(p=>{if(!order.includes(slugOf(p)))merged.push(p)});
+  // apply local visible/deleted state: local list is source of truth for membership+visibility
+  const localBy={};projects.forEach(p=>localBy[slugOf(p)]=p);
+  cur.data.projects=merged.filter(p=>localBy[slugOf(p)]).map(p=>({...p,visible:localBy[slugOf(p)].visible}));
   await saveProjects(cur.data,cur.sha,msg);
-  listStatus('✅ اتحفظ، هيبان في الموقع بعد حوالي دقيقة.');
-  await render(true);
- }catch(e){listStatus('❌ حصلت مشكلة: '+e.message);render(true)}
+  toast('✅ اتحفظ! الترتيب الجديد هيبان في الموقع بعد حوالي دقيقة.');
+ }catch(e){toast('❌ الحفظ فشل: '+e.message,true)}
+ saving=false;
+ if(saveQueued){saveQueued=false;saveOrder(msg)}
 }
-async function render(keepStatus){
- const {data}=await getProjects();const list=$('#list');list.innerHTML='';
- const visible=data.projects.filter(p=>p.visible!==false).length;
- if(!keepStatus)listStatus(data.projects.length+' مشروع في الداشبورد، '+visible+' ظاهرين في الموقع'+(data.projects.length-visible?' و'+(data.projects.length-visible)+' مخفيين.':'.'));
- if(!data.projects.length){list.innerHTML='<p>مفيش مشاريع لسه.</p>';return}
- data.projects.forEach((p,i)=>{
+function move(i,dir){
+ const j=i+dir;if(j<0||j>=projects.length)return;
+ [projects[i],projects[j]]=[projects[j],projects[i]];
+ renderList();
+ const el=document.querySelectorAll('.proj')[j];if(el)el.scrollIntoView({block:'nearest',behavior:'smooth'});
+ saveOrder('Reorder projects: '+(projects[j].title_en||projects[j].title_ar)+' '+(dir<0?'up':'down'));
+}
+async function mutate(fn,msg){fn(projects);renderList();saveOrder(msg)}
+function renderList(){
+ const list=$('#list');list.innerHTML='';
+ const visible=projects.filter(p=>p.visible!==false).length;
+ listStatus(projects.length+' مشروع في الداشبورد، '+visible+' ظاهرين في الموقع'+(projects.length-visible?' و'+(projects.length-visible)+' مخفيين.':'.'));
+ if(!projects.length){list.innerHTML='<p>مفيش مشاريع لسه.</p>';return}
+ projects.forEach((p,i)=>{
   const hidden=p.visible===false;
-  const d=document.createElement('div');d.className='proj'+(hidden?' hidden-proj':'');
-  d.innerHTML='<img alt=""><div class="meta"><b></b><br><small></small> <span class="badge'+(hidden?' off':'')+'">'+(hidden?'مخفي':'ظاهر')+'</span><div class="acts"></div></div>';
+  const d=document.createElement('div');d.className='proj'+(hidden?' hidden-proj':'');d.dataset.slug=slugOf(p);
+  d.innerHTML='<div class="drag" title="اسحب للتحريك">⠿</div><img alt=""><div class="meta"><b></b><br><small></small> <span class="badge'+(hidden?' off':'')+'">'+(hidden?'مخفي':'ظاهر')+'</span><div class="acts"></div></div><div class="move"><button type="button" aria-label="فوق">↑</button><button type="button" aria-label="تحت">↓</button></div>';
   d.querySelector('img').src=p.cover_card||p.cover;
   d.querySelector('b').textContent=(i+1)+'. '+(p.title_ar||p.title_en);
   d.querySelector('small').textContent=p.category;
+  const [up,down]=d.querySelectorAll('.move button');
+  up.disabled=i===0;down.disabled=i===projects.length-1;
+  up.onclick=()=>move(i,-1);down.onclick=()=>move(i,1);
   const acts=d.querySelector('.acts');
-  const mk=(label,fn,cls,dis)=>{const b=document.createElement('button');b.type='button';b.textContent=label;if(cls)b.className=cls;b.disabled=!!dis;b.onclick=fn;acts.appendChild(b);return b};
+  const mk=(label,fn,cls)=>{const b=document.createElement('button');b.type='button';b.textContent=label;if(cls)b.className=cls;b.onclick=fn;acts.appendChild(b)};
   mk(hidden?'إظهار':'إخفاء',()=>mutate(ps=>{ps[i].visible=hidden?true:false},(hidden?'Show project: ':'Hide project: ')+(p.title_en||p.title_ar)));
-  mk('↑ فوق',()=>mutate(ps=>{[ps[i-1],ps[i]]=[ps[i],ps[i-1]]},'Move project up: '+(p.title_en||p.title_ar)),'',i===0);
-  mk('↓ تحت',()=>mutate(ps=>{[ps[i+1],ps[i]]=[ps[i],ps[i+1]]},'Move project down: '+(p.title_en||p.title_ar)),'',i===data.projects.length-1);
-  mk('حذف',()=>{if(confirm('تحذف «'+(p.title_ar||p.title_en)+'» من الموقع خالص؟ المشروع هيختفي من الصفحة الرئيسية ومش هيظهر تاني إلا لو رفعته من جديد.'))mutate(ps=>{ps.splice(i,1)},'Remove project: '+(p.title_en||p.title_ar))},'del');
+  mk('حذف',()=>{if(confirm('تحذف «'+(p.title_ar||p.title_en)+'» من الموقع خالص؟'))mutate(ps=>{ps.splice(i,1)},'Remove project: '+(p.title_en||p.title_ar))},'del');
+  // drag with pointer (mouse+touch)
+  const handle=d.querySelector('.drag');
+  handle.addEventListener('pointerdown',e=>{
+   e.preventDefault();handle.setPointerCapture(e.pointerId);d.classList.add('dragging');
+   const onMove=ev=>{
+    const els=[...list.querySelectorAll('.proj:not(.dragging)')];
+    const after=els.find(el=>ev.clientY<el.getBoundingClientRect().top+el.offsetHeight/2);
+    if(after)list.insertBefore(d,after);else list.appendChild(d);
+   };
+   const onUp=()=>{
+    handle.removeEventListener('pointermove',onMove);handle.removeEventListener('pointerup',onUp);
+    d.classList.remove('dragging');
+    const order=[...list.querySelectorAll('.proj')].map(el=>el.dataset.slug);
+    projects.sort((a,b)=>order.indexOf(slugOf(a))-order.indexOf(slugOf(b)));
+    renderList();saveOrder('Reorder projects (drag)');
+   };
+   handle.addEventListener('pointermove',onMove);handle.addEventListener('pointerup',onUp);
+  });
   list.appendChild(d);
  });
+}
+async function render(){
+ const {data}=await getProjects();projects=data.projects;renderList();
 }
 async function show(){
  try{
