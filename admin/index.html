@@ -83,7 +83,7 @@ window.addEventListener('message',e=>{
   try{token=JSON.parse(e.data.split('success:')[1]).token;sessionStorage.setItem('oh_token',token);show()}catch(err){}
  }});
 $('#login').onclick=()=>window.open('/auth','oh-login','width=700,height=800');
-async function api(path,opts={}){const r=await fetch('https://api.github.com/repos/'+REPO+path,{...opts,headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','Content-Type':'application/json',...(opts.headers||{})}});if(!r.ok)throw new Error(await r.text());return r.json()}
+async function api(path,opts={}){const r=await fetch('https://api.github.com/repos/'+REPO+path,{cache:'no-store',...opts,headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json','Content-Type':'application/json',...(opts.headers||{})}});if(!r.ok){const e=new Error(await r.text());e.status=r.status;throw e}return r.json()}
 const b64buf=buf=>{let s='';const b=new Uint8Array(buf);for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(s)};
 const b64str=s=>btoa(unescape(encodeURIComponent(s)));
 async function upload(file){
@@ -93,36 +93,50 @@ async function upload(file){
  await api('/contents/'+path,{method:'PUT',body:JSON.stringify({message:'Upload project image '+name,content:b64buf(await file.arrayBuffer()),branch:'main'})});
  return '/'+path;
 }
+let lastSha=null;
 async function getProjects(){
- const f=await api('/contents/content/projects.json?ref=main');
+ const f=await api('/contents/content/projects.json?ref=main&_='+Date.now());
  const data=JSON.parse(decodeURIComponent(escape(atob(f.content.replace(/\n/g,'')))));
  return {data,sha:f.sha};
 }
 async function saveProjects(data,sha,msg){
- await api('/contents/content/projects.json',{method:'PUT',body:JSON.stringify({message:msg,content:b64str(JSON.stringify(data,null,2)),sha,branch:'main'})});
+ const r=await api('/contents/content/projects.json',{method:'PUT',body:JSON.stringify({message:msg,content:b64str(JSON.stringify(data,null,2)),sha,branch:'main'})});
+ if(r&&r.content&&r.content.sha)lastSha=r.content.sha;
+ return lastSha;
 }
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+let saveChain=Promise.resolve();
+function queueSave(fn){const run=saveChain.then(fn,fn);saveChain=run.catch(()=>{});return run}
 function listStatus(t){$('#listStatus').textContent=t}
-let projects=[],saving=false,saveQueued=false;
+let projects=[];
 function toast(t,err){const el=$('#toast');el.textContent=t;el.className=err?'err':'';el.style.display='block';clearTimeout(el._t);el._t=setTimeout(()=>el.style.display='none',err?6000:3500)}
 const slugOf=p=>p.slug||p.title_en||p.title_ar;
-async function saveOrder(msg){
- if(saving){saveQueued=true;return}
- saving=true;toast('⏳ بحفظ الترتيب الجديد...');
- try{
-  const cur=await getProjects();
-  const order=projects.map(slugOf);
-  const bySlug={};cur.data.projects.forEach(p=>bySlug[slugOf(p)]=p);
-  const merged=order.map(k=>bySlug[k]).filter(Boolean);
-  cur.data.projects.forEach(p=>{if(!order.includes(slugOf(p)))merged.push(p)});
-  // apply local visible/deleted state: local list is source of truth for membership+visibility
-  const localBy={};projects.forEach(p=>localBy[slugOf(p)]=p);
-  cur.data.projects=merged.filter(p=>localBy[slugOf(p)]).map(p=>({...p,visible:localBy[slugOf(p)].visible}));
-  await saveProjects(cur.data,cur.sha,msg);
-  toast('✅ اتحفظ! الترتيب الجديد هيبان في الموقع بعد حوالي دقيقة.');
- }catch(e){toast('❌ الحفظ فشل: '+e.message,true)}
- saving=false;
- if(saveQueued){saveQueued=false;saveOrder(msg)}
+async function saveOrderNow(msg){
+ toast('⏳ بحفظ الترتيب الجديد...');
+ let lastErr;
+ for(let attempt=0;attempt<4;attempt++){
+  try{
+   const cur=await getProjects();
+   const order=projects.map(slugOf);
+   const bySlug={};cur.data.projects.forEach(p=>bySlug[slugOf(p)]=p);
+   const merged=order.map(k=>bySlug[k]).filter(Boolean);
+   cur.data.projects.forEach(p=>{if(!order.includes(slugOf(p)))merged.push(p)});
+   const localBy={};projects.forEach(p=>localBy[slugOf(p)]=p);
+   cur.data.projects=merged.filter(p=>localBy[slugOf(p)]).map(p=>({...p,visible:localBy[slugOf(p)].visible}));
+   // Prefer sha returned by our last successful PUT: GitHub GET can briefly serve the pre-save sha (409 on 2nd consecutive save).
+   const sha=(attempt===0&&lastSha&&lastSha!==cur.sha)?lastSha:cur.sha;
+   await saveProjects(cur.data,sha,msg);
+   toast('✅ اتحفظ! الترتيب الجديد هيبان في الموقع بعد حوالي دقيقة.');
+   return;
+  }catch(e){
+   lastErr=e;
+   if(e.status!==409&&!/409|sha/i.test(e.message))break;
+   await sleep(1200*(attempt+1)); // stale sha: wait, re-fetch, re-apply intent, retry
+  }
+ }
+ toast('❌ الحفظ فشل: '+lastErr.message,true);
 }
+function saveOrder(msg){return queueSave(()=>saveOrderNow(msg))}
 function move(i,dir){
  const j=i+dir;if(j<0||j>=projects.length)return;
  [projects[i],projects[j]]=[projects[j],projects[i]];
@@ -229,9 +243,18 @@ $('#form').onsubmit=async e=>{
   const gallery=[];const files=fd.getAll('gallery').filter(f=>f.size);
   for(let i=0;i<files.length;i++){status('برفع صورة '+(i+1)+' من '+files.length+'...');gallery.push({image:await upload(files[i])})}
   status('بنشر المشروع...');
+  await queueSave(async()=>{
+  let lastErr;
+  for(let attempt=0;attempt<4;attempt++){
+   try{
   const {data,sha}=await getProjects();
   data.projects.unshift({slug:String(fd.get('title_en')||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60)||('project-'+Date.now()),visible:true,title_ar:fd.get('title_ar'),title_en:fd.get('title_en'),category:fd.get('category'),cover,gallery,desc_ar:fd.get('desc_ar'),desc_en:fd.get('desc_en'),behance:fd.get('behance')});
   await saveProjects(data,sha,'Add project: '+fd.get('title_en'));
+  return;
+   }catch(e){lastErr=e;if(e.status!==409&&!/409|sha/i.test(e.message))throw e;await sleep(1200*(attempt+1))}
+  }
+  throw lastErr;
+  });
   status('✅ اتنشر! هيظهر في الموقع بعد حوالي دقيقة.');e.target.reset();render();
  }catch(err){status('❌ حصلت مشكلة: '+err.message)}
  btn.disabled=false;
