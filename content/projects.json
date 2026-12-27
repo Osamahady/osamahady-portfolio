@@ -1,6 +1,44 @@
 {
   "projects": [
     {
+      "title_ar": "هشام ريان — هوية بصرية للأثاث",
+      "title_en": "Hesham Rayan — Furniture Brand Identity",
+      "category": "identity",
+      "cover": "/assets/uploads/hesham-rayan-furniture-brand-identity-cover-osama-hady.webp",
+      "gallery": [
+        {
+          "image": "/assets/uploads/hesham-rayan-furniture-facade-signage-osama-hady.webp"
+        },
+        {
+          "image": "/assets/uploads/hesham-rayan-furniture-wall-sign-osama-hady.webp"
+        },
+        {
+          "image": "/assets/uploads/hesham-rayan-furniture-showroom-signage-osama-hady.webp"
+        },
+        {
+          "image": "/assets/uploads/hesham-rayan-furniture-shopping-bag-osama-hady.webp"
+        },
+        {
+          "image": "/assets/uploads/hesham-rayan-furniture-business-cards-osama-hady.webp"
+        },
+        {
+          "image": "/assets/uploads/hesham-rayan-furniture-chair-pattern-osama-hady.webp"
+        },
+        {
+          "image": "/assets/uploads/hesham-rayan-furniture-price-list-invoice-osama-hady.webp"
+        },
+        {
+          "image": "/assets/uploads/hesham-rayan-furniture-blade-sign-osama-hady.webp"
+        },
+        {
+          "image": "/assets/uploads/hesham-rayan-furniture-social-media-osama-hady.webp"
+        }
+      ],
+      "desc_ar": "هوية بصرية فاخرة لمعرض أثاث، مبنية على مونوغرام HR وجواه كرسي — المنتج نفسه جوه الاسم. تراكوتا دافية وكريمي هادي، من واجهة المعرض لحد شنطة التسوق.",
+      "desc_en": "A luxury furniture identity built around an HR monogram with a chair inside the letterform — the product lives in the name itself. Warm terracotta and calm cream, from the storefront to the shopping bag.",
+      "behance": "https://www.behance.net/gallery/260538543/Hesham-Rayan-Furniture-Brand-Identity"
+    },
+    {
       "title_ar": "MYND — أبعد من مجرد موقع",
       "title_en": "MYND — Beyond the Website",
       "category": "social",
