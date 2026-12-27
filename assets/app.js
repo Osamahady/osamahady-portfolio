@@ -6,7 +6,7 @@ ar:{
   kicker:"متاح لمشاريع جديدة — مصر والخليج", h1a:"أسامة", h1b:"هادي",
   role:"مصمم سوشيال ميديا وهوية بصرية بيحوّل براندك لشكل <b>يتلاحظ ويتفتكر</b>",
   sub:"بشتغل مع المطاعم والكافيهات والبراندات الناشئة والمدرّسين: حملات سوشيال ميديا، هوية ولوجو عربي، وكي فيجوالز تليق ببراندك — من الإسكندرية، وريموت لأي مكان في مصر والخليج.",
-  cta1:"كلّمني واتساب ←", cta2:"شوف أعمالي",
+  cta1:"اطلب عرض سعر ←", cta2:"شوف أعمالي",
   st1b:"3+", st1:"سنين خبرة في التصميم", st2:"مشاريع مختارة", st3b:"مصر + الخليج", st3:"وكالة وفريلانس — ريموت",
   stk1:"خبرة +3 سنين", stk2:"مصمم جرافيك",
   folderT:"افتح فولدر الشغل", folderP:"جوّه كافرز مشاريع حقيقية — دوس واتفرج عليها كلها.",
@@ -55,7 +55,7 @@ en:{
   kicker:"Available for new projects — Egypt & Gulf", h1a:"Osama", h1b:"Hady",
   role:"<b>Social media & brand identity</b><br>for brands that want to be noticed and remembered.",
   sub:"I work with restaurants, cafés, startups and teachers: social media campaigns, Arabic logo & identity, and key visuals that fit your brand — from Alexandria, remote across Egypt and the Gulf.",
-  cta1:"WhatsApp me →", cta2:"See my work",
+  cta1:"Request a quote →", cta2:"See my work",
   st1b:"3+", st1:"years of design experience", st2:"featured projects", st3b:"Egypt + Gulf", st3:"agency & freelance — remote",
   stk1:"3+ years experience", stk2:"Graphic Designer",
   folderT:"Open the work folder", folderP:"Real project covers inside — tap to browse them all.",
@@ -122,13 +122,13 @@ function absUrl(u){ return u && u.charAt(0) === "/" ? "https://osamahady.pages.d
 function workPath(slug){ return (lang === "ar" ? "/ar/work/" : "/work/") + slug + "/"; }
 var LBL = {
   en:{back:"← Back to work",gallery:"Inside the <em>project</em>",behance:"Also on Behance ↗",
-      ctaH:"Want work like this for your brand?",ctaP:"Tell me about your project on WhatsApp and we'll start with a first visual direction that fits your brand.",
-      ctaBtn:"Start your project on WhatsApp →",prev:"Previous project",next:"Next project",
-      waText:function(t){return "Hi Osama, I saw the "+t.split(" \u2014 ")[0]+" project on your site and I'd like to know more.";}},
+      ctaH:"Want an identity or menu at this level for your project? Talk to me on WhatsApp",ctaP:"Request a quote — pricing depends on the project. Tell me about your project and we'll start with a first visual direction that fits your brand.",
+      ctaBtn:"Request a quote →",prev:"Previous project",next:"Next project",
+      waText:function(t){return "Hi Osama, I saw your "+t.split(" \u2014 ")[0]+" project and I'd like to request a quote for something at that level for my brand.";}},
   ar:{back:"رجوع للأعمال →",gallery:"من جوّه <em>المشروع</em>",behance:"المشروع على Behance كمان ↗",
-      ctaH:"عايز شغل زي ده لبراندك؟",ctaP:"ابعتلي تفاصيل مشروعك على واتساب وهنبدأ بأول اتجاه بصري يليق ببراندك.",
-      ctaBtn:"ابدأ مشروعك على واتساب ←",prev:"المشروع اللي قبله",next:"المشروع اللي بعده",
-      waText:function(t){return "أهلاً أسامة، شفت مشروع "+t.split(" \u2014 ")[0]+" على موقعك وحابب أعرف أكتر.";}}
+      ctaH:"عايز هوية أو منيو بالمستوى ده لمشروعك؟ كلمني واتساب",ctaP:"اطلب عرض سعر — السعر حسب المشروع. ابعتلي تفاصيل مشروعك وهنبدأ بأول اتجاه بصري يليق ببراندك.",
+      ctaBtn:"اطلب عرض سعر ←",prev:"المشروع اللي قبله",next:"المشروع اللي بعده",
+      waText:function(t){return "أهلًا أسامة، شفت مشروع "+t.split(" \u2014 ")[0]+" وعايز أطلب عرض سعر لحاجة بالمستوى ده لبراندي.";}}
 };
 var DETAIL = {en:{},ar:{}};
 
@@ -763,7 +763,7 @@ function renderProject(scrollTop){
       ? '<div id="edPanelWrap">'+editPanelHTML(idx)+'</div><div class="ed-list" id="edList">'+editListHTML(idx)+'</div>'
       : '<div class="pv-gal">'+shots+'</div>') +
     '<div class="pv-cta"><h2>'+esc(L.ctaH)+'</h2><p>'+esc(L.ctaP)+'</p>' +
-    '<a class="btn btn-ink" href="https://wa.me/201274963131?text='+encodeURIComponent(L.waText(p.title))+'" target="_blank" rel="noopener">'+esc(L.ctaBtn)+'</a></div>' +
+    '<a class="btn btn-ink" href="'+(lang==="ar"?"/ar/quote/?project=":"/quote/?project=")+slug+'">'+esc(L.ctaBtn)+'</a></div>' +
     '<div class="pv-nav">' +
       '<a href="#project/'+SLUGS[prev]+'"><img src="'+effectiveCoverSrc(prev)+'" alt="'+esc(t.projects[prev].alt||t.projects[prev].title)+'" loading="lazy" decoding="async"><span><small>'+esc(L.prev)+'</small><b>'+esc(t.projects[prev].title)+'</b></span></a>' +
       '<a href="#project/'+SLUGS[next]+'"><img src="'+effectiveCoverSrc(next)+'" alt="'+esc(t.projects[next].alt||t.projects[next].title)+'" loading="lazy" decoding="async"><span><small>'+esc(L.next)+'</small><b>'+esc(t.projects[next].title)+'</b></span></a>' +
@@ -988,4 +988,41 @@ setTimeout(function(){ document.querySelectorAll(".reveal").forEach(function(el)
   window.addEventListener("resize", function(){
     if (window.innerWidth > 900) setOpen(false);
   });
+})();
+
+/* ---------- Phase 1: floating WhatsApp sticker (all pages) ----------
+   Direct wa.me chat. Message varies by page type + language; on project
+   pages it names the project. Injected here (not in 52 HTML files) so it
+   also covers future dashboard projects. The existing project render
+   rewrites every wa.me href to the project text, which keeps this
+   button project-specific after in-page navigation too. */
+(function(){
+  if (document.querySelector(".wa-float")) return;
+  var ar = (window.PAGE_LANG === "ar") || /^\/ar(\/|$)/.test(location.pathname);
+  var path = location.pathname.replace(/^\/ar(?=\/|$)/, "") || "/";
+  var msg;
+  if (/^\/work\//.test(path) || /^#project\//.test(location.hash)) {
+    var h1 = document.querySelector(".pv-title");
+    var name = h1 ? h1.textContent.split(" — ")[0].trim() : "";
+    msg = ar ? ("أهلًا أسامة، شفت مشروع " + name + " وعايز أطلب عرض سعر لحاجة بالمستوى ده لبراندي.")
+             : ("Hi Osama, I saw your " + name + " project and I'd like to request a quote for something at that level for my brand.");
+  } else if (/^\/services\//.test(path)) {
+    msg = ar ? "أهلًا أسامة، شفت صفحة خدماتك وعايز أطلب عرض سعر لمشروعي."
+             : "Hi Osama, I saw your services page and I'd like to request a quote for my project.";
+  } else if (path === "/") {
+    msg = ar ? "أهلًا أسامة، شفت موقعك وعايز أطلب عرض سعر لمشروع لبراندي."
+             : "Hi Osama, I saw your portfolio website and I'd like to request a quote for a project for my brand.";
+  } else {
+    msg = ar ? "أهلًا أسامة، عايز أطلب عرض سعر لمشروع لبراندي."
+             : "Hi Osama, I'd like to request a quote for a project for my brand.";
+  }
+  var a = document.createElement("a");
+  a.className = "wa-float";
+  a.href = "https://wa.me/201274963131?text=" + encodeURIComponent(msg);
+  a.target = "_blank"; a.rel = "noopener";
+  a.setAttribute("aria-label", ar ? "كلّم أسامة على واتساب — اطلب عرض سعر" : "Chat with Osama on WhatsApp — request a quote");
+  a.innerHTML =
+    '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>' +
+    '<span class="wa-float-label">' + (ar ? "اطلب عرض سعر" : "Request a quote") + "</span>";
+  document.body.appendChild(a);
 })();
