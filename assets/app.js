@@ -4,9 +4,9 @@ ar:{
   name:"أسامة هادي", logoSub:"مصمم جرافيك · الإسكندرية",
   navServices:"خدماتي", navWork:"أعمالي", navProcess:"طريقة الشغل", navAbout:"عني", navCta:"اطلب مشروعك",
   kicker:"متاح لمشاريع جديدة — مصر والخليج", h1a:"أسامة", h1b:"هادي",
-  role:"مصمم سوشيال ميديا وهوية بصرية بيحوّل براندك لشكل <b>يتلاحظ ويتفتكر</b>",
-  sub:"بشتغل مع المطاعم والكافيهات والبراندات الناشئة والمدرّسين: حملات سوشيال ميديا، هوية ولوجو عربي، وكي فيجوالز تليق ببراندك — من الإسكندرية، وريموت لأي مكان في مصر والخليج.",
-  cta1:"اطلب عرض سعر ←", cta2:"شوف أعمالي",
+  role:"تصميم سوشيال ميديا وهوية بصرية<br>للمطاعم والكافيهات والبراندات الناشئة",
+  sub:"أنا أسامة هادي، مصمم جرافيك من الإسكندرية. بصمّم حملات وهوية بصرية تعبّر عن براندك وتناسب جمهورك — في مصر والخليج.",
+  cta1:"ناقش مشروعك على واتساب", cta2:"شوف أعمالي",
   st1b:"3+", st1:"سنين خبرة في التصميم", st2:"مشاريع مختارة", st3b:"مصر + الخليج", st3:"وكالة وفريلانس — ريموت",
   stk1:"خبرة +3 سنين", stk2:"مصمم جرافيك",
   folderT:"افتح فولدر الشغل", folderP:"جوّه كافرز مشاريع حقيقية — دوس واتفرج عليها كلها.",
@@ -21,7 +21,7 @@ ar:{
   ],
   workH:"أعمال <em>مختارة</em>",
   workP:"مختارات من شغلي — دوس على أي مشروع عشان تشوفه كامل هنا في الموقع.",
-  filters:[["all","الكل"],["social","سوشيال ميديا"],["identity","هوية ولوجو"],["infographic","إنفوجرافيك"]],
+  filters:[["all","الكل"],["restaurants","مطاعم وكافيهات"],["startups","براندات ناشئة"],["other","قطاعات أخرى"]],
   viewOn:"شوف المشروع",
   projects:[],
   procH:"من الفكرة <em>للتسليم</em>",
@@ -38,7 +38,7 @@ ar:{
   tools:["Photoshop","Illustrator","CapCut","PowerPoint","أدوات AI","تيبوجرافي عربي","بوستر وبروشور"],
   noteTitle:"عدّة الشغل", sticky1:"تصميم يتلاحظ ويتفتكر", sticky2:"إسكندرية", noteAI:"أدوات AI", badgeName:"أسامة هادي", badgeRole:"مصمم جرافيك", badgePlace:"الإسكندرية · مصر", badgeMeta:"سوشيال ميديا · هوية بصرية", polCap:"Mahashi — آخر حملة أكل", chat1:"عايزين حملة توقّف السكرول", chat2:"تمام — أول اتجاه بكره ✦",
   contactH:"يلا نشتغل؟",
-  contactP:"عندك مطعم، كافيه، براند ناشئ، أو محتوى تعليمي؟ ابعتلي فكرتك على واتساب وهنبدأ بأول اتجاه بصري يليق بيك.",
+  contactP:"عندك مطعم، كافيه أو براند ناشئ؟ ابعتلي تفاصيل مشروعك، ونحدد المطلوب والمدة والتكلفة.",
   contactBtn:"ابدأ مشروعك على واتساب ←",
   foot:"© 2026 أسامة هادي — مصمم جرافيك · العجمي، الإسكندرية · شغل ريموت لمصر والخليج",
   title:"أسامة هادي — مصمم جرافيك في الإسكندرية، مصر | سوشيال ميديا وهوية بصرية ولوجو عربي",
@@ -53,9 +53,9 @@ en:{
   name:"Osama Hady", logoSub:"Graphic Designer · Alexandria",
   navServices:"Services", navWork:"Work", navProcess:"Process", navAbout:"About", navCta:"Start a project",
   kicker:"Available for new projects — Egypt & Gulf", h1a:"Osama", h1b:"Hady",
-  role:"<b>Social media & brand identity</b><br>for brands that want to be noticed and remembered.",
-  sub:"I work with restaurants, cafés, startups and teachers: social media campaigns, Arabic logo & identity, and key visuals that fit your brand — from Alexandria, remote across Egypt and the Gulf.",
-  cta1:"Request a quote →", cta2:"See my work",
+  role:"Social media &amp; brand identity design<br>for restaurants, cafés and startups",
+  sub:"I'm Osama Hady, a graphic designer from Alexandria. I design campaigns and brand identities that express your brand and fit your audience — across Egypt and the Gulf.",
+  cta1:"Discuss your project on WhatsApp", cta2:"See my work",
   st1b:"3+", st1:"years of design experience", st2:"featured projects", st3b:"Egypt + Gulf", st3:"agency & freelance — remote",
   stk1:"3+ years experience", stk2:"Graphic Designer",
   folderT:"Open the work folder", folderP:"Real project covers inside — tap to browse them all.",
@@ -70,7 +70,7 @@ en:{
   ],
   workH:"Selected <em>work</em>",
   workP:"A selection of my work — tap any project to see it in full, right here on the site.",
-  filters:[["all","All"],["social","Social Media"],["identity","Identity & Logo"],["infographic","Infographic"]],
+  filters:[["all","All"],["restaurants","Restaurants & Cafés"],["startups","Startups"],["other","Other sectors"]],
   viewOn:"View project",
   projects:[],
   procH:"From idea <em>to delivery</em>",
@@ -87,7 +87,7 @@ en:{
   tools:["Photoshop","Illustrator","CapCut","PowerPoint","AI tools","Arabic typography","Posters & brochures"],
   noteTitle:"My toolbox", sticky1:"Design that gets noticed — and remembered", sticky2:"Alexandria", noteAI:"AI tools", badgeName:"Osama Hady", badgeRole:"Graphic Designer", badgePlace:"Alexandria · Egypt", badgeMeta:"Social Media · Brand Identity", polCap:"Mahashi — latest food campaign", chat1:"We need a campaign that stops the scroll", chat2:"On it — first direction tomorrow ✦",
   contactH:"Let's work?",
-  contactP:"Running a restaurant, café, startup or educational brand? Send me your idea on WhatsApp and we'll start with a first visual direction that fits you.",
+  contactP:"Running a restaurant, café or startup? Send me your project details, and we'll define the scope, timeline and cost.",
   contactBtn:"Start your project on WhatsApp →",
   foot:"© 2026 Osama Hady — Graphic Designer · Al Agami, Alexandria · Remote across Egypt & the Gulf",
   title:"Osama Hady | Graphic Designer in Alexandria, Egypt — Social Media & Brand Identity",
@@ -122,11 +122,11 @@ function absUrl(u){ return u && u.charAt(0) === "/" ? "https://osamahady.pages.d
 function workPath(slug){ return (lang === "ar" ? "/ar/work/" : "/work/") + slug + "/"; }
 var LBL = {
   en:{back:"← Back to work",gallery:"Inside the <em>project</em>",behance:"Also on Behance ↗",
-      ctaH:"Want an identity or menu at this level for your project? Talk to me on WhatsApp",ctaP:"Request a quote — pricing depends on the project. Tell me about your project and we'll start with a first visual direction that fits your brand.",
+      ctaH:"Want an identity or menu at this level for your project? Talk to me on WhatsApp",ctaP:"Request a quote — pricing depends on the project. Send me your project details, and we'll define the scope, timeline and cost.",
       ctaBtn:"Request a quote →",prev:"Previous project",next:"Next project",
       waText:function(t){return "Hi Osama, I saw your "+t.split(" \u2014 ")[0]+" project and I'd like to request a quote for something at that level for my brand.";}},
   ar:{back:"رجوع للأعمال →",gallery:"من جوّه <em>المشروع</em>",behance:"المشروع على Behance كمان ↗",
-      ctaH:"عايز هوية أو منيو بالمستوى ده لمشروعك؟ كلمني واتساب",ctaP:"اطلب عرض سعر — السعر حسب المشروع. ابعتلي تفاصيل مشروعك وهنبدأ بأول اتجاه بصري يليق ببراندك.",
+      ctaH:"عايز هوية أو منيو بالمستوى ده لمشروعك؟ كلمني واتساب",ctaP:"اطلب عرض سعر — السعر حسب المشروع. ابعتلي تفاصيل مشروعك، ونحدد المطلوب والمدة والتكلفة.",
       ctaBtn:"اطلب عرض سعر ←",prev:"المشروع اللي قبله",next:"المشروع اللي بعده",
       waText:function(t){return "أهلًا أسامة، شفت مشروع "+t.split(" \u2014 ")[0]+" وعايز أطلب عرض سعر لحاجة بالمستوى ده لبراندي.";}}
 };
@@ -765,8 +765,8 @@ function renderProject(scrollTop){
     '<div class="pv-cta"><h2>'+esc(L.ctaH)+'</h2><p>'+esc(L.ctaP)+'</p>' +
     '<a class="btn btn-ink" href="'+(lang==="ar"?"/ar/quote/?project=":"/quote/?project=")+slug+'">'+esc(L.ctaBtn)+'</a></div>' +
     '<div class="pv-nav">' +
-      '<a href="#project/'+SLUGS[prev]+'"><img src="'+effectiveCoverSrc(prev)+'" alt="'+esc(t.projects[prev].alt||t.projects[prev].title)+'" loading="lazy" decoding="async"><span><small>'+esc(L.prev)+'</small><b>'+esc(t.projects[prev].title)+'</b></span></a>' +
-      '<a href="#project/'+SLUGS[next]+'"><img src="'+effectiveCoverSrc(next)+'" alt="'+esc(t.projects[next].alt||t.projects[next].title)+'" loading="lazy" decoding="async"><span><small>'+esc(L.next)+'</small><b>'+esc(t.projects[next].title)+'</b></span></a>' +
+      '<a href="'+workPath(SLUGS[prev])+'"><img src="'+effectiveCoverSrc(prev)+'" alt="'+esc(t.projects[prev].alt||t.projects[prev].title)+'" loading="lazy" decoding="async"><span><small>'+esc(L.prev)+'</small><b>'+esc(t.projects[prev].title)+'</b></span></a>' +
+      '<a href="'+workPath(SLUGS[next])+'"><img src="'+effectiveCoverSrc(next)+'" alt="'+esc(t.projects[next].alt||t.projects[next].title)+'" loading="lazy" decoding="async"><span><small>'+esc(L.next)+'</small><b>'+esc(t.projects[next].title)+'</b></span></a>' +
     '</div>' +
     '</div>';
   /* wa-project-links: header + mobile menu + in-page CTA all carry project name */
@@ -869,7 +869,11 @@ var TOOL_ICONS = [
   '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" fill="#1655cc"/><rect x="6.5" y="3.5" width="11" height="17" rx="1" fill="#fff"/><circle cx="10.2" cy="8.2" r="1.9" fill="#daff79"/><path d="M7.5 15.5 11 11.8l2.2 2.1 1.6-1.5 1.7 3.1z" fill="#101c36"/><rect x="8.6" y="17.4" width="6.8" height="1.5" rx=".75" fill="#1655cc"/></svg>'
 ];
 var lang = (window.PAGE_LANG === "ar" || /^\/ar(\/|$)/.test(location.pathname)) ? "ar" : "en";
-var filter = "all", openSvc = 0, gridKey = hasAnyEdit() ? "" : "en|all";
+var filter = "all", openSvc = 0, gridKey = "";
+var SELECTED = ["mahashi","mynd","soho-bites","zaz-burger","mynd-beyond-the-website","egyptian-food-in-uae-social-media-campaign"];
+var SECTOR = {"mahashi":"restaurants","soho-bites":"restaurants","zaz-burger":"restaurants","egyptian-food-in-uae-social-media-campaign":"restaurants","best-of-markets-supermarket-social-media":"restaurants","mynd":"startups","mynd-beyond-the-website":"startups","hesham-rayan-furniture-brand-identity":"startups","orman-garden-visual-identity":"startups","arabic-logo-collection":"startups"};
+var showAllWork = false;
+function sectorOf(slug){ return SECTOR[slug] || "other"; }
 var HERO_IMG = "https://osamahady.pages.dev/assets/og-cover.jpg";
 function setMeta(id, content){ var el = document.getElementById(id); if (el && content) el.setAttribute("content", content); }
 function syncMeta(title, desc, image, imageAlt){
@@ -892,6 +896,10 @@ function render(){
   document.getElementById("btnAr").classList.toggle("on", lang==="ar");
   document.getElementById("btnEn").classList.toggle("on", lang==="en");
   document.querySelectorAll("[data-i]").forEach(function(el){ el.textContent = t[el.getAttribute("data-i")] || ""; });
+  var heroCta = document.querySelector('.hero-cta [data-i="cta1"]');
+  if (heroCta) heroCta.href = "https://wa.me/201274963131?text=" + encodeURIComponent(lang==="ar"
+    ? "أهلًا أسامة، شفت موقعك وحابب نتكلم عن مشروع لبراندي. نوع نشاطي: ، المطلوب: ، موعد التنفيذ المتوقع: "
+    : "Hi Osama, I saw your website and I'd like to talk about a project for my brand. My business: , I need: , Expected timeline: ");
   document.querySelectorAll("[data-i-html]").forEach(function(el){ el.innerHTML = t[el.getAttribute("data-i-html")] || ""; });
   var sp = document.getElementById("statProjects"); if (sp) sp.textContent = t.projects.length;
 
@@ -917,16 +925,27 @@ function render(){
     b.addEventListener("click",function(){ filter = b.getAttribute("data-f"); render(); });
   });
 
-  if (lang + "|" + filter !== gridKey) {
-  gridKey = lang + "|" + filter;
-  document.getElementById("grid").innerHTML = t.projects.map(function(p,pi){
+  if (lang + "|" + filter + "|" + showAllWork !== gridKey) {
+  gridKey = lang + "|" + filter + "|" + showAllWork;
+  var order = t.projects.map(function(p,pi){ return pi; });
+  if (!showAllWork && filter === "all") {
+    order = SELECTED.map(function(slug){ return SLUGS.indexOf(slug); }).filter(function(pi){ return pi >= 0; });
+  }
+  document.getElementById("grid").innerHTML = order.map(function(pi){ var p = t.projects[pi];
     var cover = p.img
       ? '<div class="cover"><img src="'+effectiveCoverSrc(pi)+'"'+srcsetOf(COVER_FILE[SLUGS[pi]]||"")+' alt="'+esc(p.alt||p.title)+'" width="'+(p.w||808)+'" height="'+(p.h||632)+'" loading="lazy" decoding="async"><span class="chip">'+esc(p.chip)+'</span><span class="arrow">↗</span></div>'
       : '<div class="cover '+p.cls+'"><span class="chip">'+esc(p.chip)+'</span><span class="big">'+p.big+'</span><span class="arrow">↗</span></div>';
-    return '<a class="card'+(filter!=="all"&&p.cat!==filter?" hide":"")+'" href="'+workPath(SLUGS[pi])+'">'+cover+
+    return '<a class="card'+(filter!=="all"&&sectorOf(SLUGS[pi])!==filter?" hide":"")+'" href="'+workPath(SLUGS[pi])+'">'+cover+
       '<div class="card-meta"><h3>'+esc(p.title)+'</h3><p>'+esc(p.desc)+'</p>'+
       '<div class="where">'+esc(t.viewOn)+' '+(lang==="ar"?"←":"→")+'</div></div></a>';
   }).join("");
+  var sa = document.getElementById("showAllWork");
+  if (sa) {
+    sa.textContent = showAllWork ? (lang==="ar" ? "اعرض المختارات بس" : "Show selected only")
+                                 : (lang==="ar" ? "شوف كل المشاريع (" + t.projects.length + ")" : "See all projects (" + t.projects.length + ")");
+    sa.onclick = function(){ showAllWork = !showAllWork; gridKey = ""; render();
+      if (!showAllWork) document.getElementById("work").scrollIntoView({behavior:"smooth"}); };
+  }
   }
 
   document.getElementById("steps").innerHTML = t.steps.map(function(s,i){
@@ -1004,25 +1023,25 @@ setTimeout(function(){ document.querySelectorAll(".reveal").forEach(function(el)
   if (/^\/work\//.test(path) || /^#project\//.test(location.hash)) {
     var h1 = document.querySelector(".pv-title");
     var name = h1 ? h1.textContent.split(" — ")[0].trim() : "";
-    msg = ar ? ("أهلًا أسامة، شفت مشروع " + name + " وعايز أطلب عرض سعر لحاجة بالمستوى ده لبراندي.")
-             : ("Hi Osama, I saw your " + name + " project and I'd like to request a quote for something at that level for my brand.");
+    msg = ar ? ("أهلًا أسامة، شفت مشروع " + name + " على موقعك، وحابب نتكلم عن شغل لبراندي.")
+             : ("Hi Osama, I saw your " + name + " project on your website and I'd like to talk about work for my brand.");
   } else if (/^\/services\//.test(path)) {
-    msg = ar ? "أهلًا أسامة، شفت صفحة خدماتك وعايز أطلب عرض سعر لمشروعي."
-             : "Hi Osama, I saw your services page and I'd like to request a quote for my project.";
+    msg = ar ? "أهلًا أسامة، مهتم بخدماتك وعايز أعرف التفاصيل والتكلفة. نوع نشاطي: ، المطلوب: ، موعد التنفيذ المتوقع: "
+             : "Hi Osama, I'm interested in your services and would like the details and cost. My business: , I need: , Expected timeline: ";
   } else if (path === "/") {
-    msg = ar ? "أهلًا أسامة، شفت موقعك وعايز أطلب عرض سعر لمشروع لبراندي."
-             : "Hi Osama, I saw your portfolio website and I'd like to request a quote for a project for my brand.";
+    msg = ar ? "أهلًا أسامة، شفت موقعك وحابب نتكلم عن مشروع لبراندي. نوع نشاطي: ، المطلوب: ، موعد التنفيذ المتوقع: "
+             : "Hi Osama, I saw your website and I'd like to talk about a project for my brand. My business: , I need: , Expected timeline: ";
   } else {
-    msg = ar ? "أهلًا أسامة، عايز أطلب عرض سعر لمشروع لبراندي."
-             : "Hi Osama, I'd like to request a quote for a project for my brand.";
+    msg = ar ? "أهلًا أسامة، حابب نتكلم عن مشروع لبراندي. نوع نشاطي: ، المطلوب: ، موعد التنفيذ المتوقع: "
+             : "Hi Osama, I'd like to talk about a project for my brand. My business: , I need: , Expected timeline: ";
   }
   var a = document.createElement("a");
   a.className = "wa-float";
   a.href = "https://wa.me/201274963131?text=" + encodeURIComponent(msg);
   a.target = "_blank"; a.rel = "noopener";
-  a.setAttribute("aria-label", ar ? "كلّم أسامة على واتساب — اطلب عرض سعر" : "Chat with Osama on WhatsApp — request a quote");
+  a.setAttribute("aria-label", ar ? "ناقش مشروعك مع أسامة على واتساب" : "Discuss your project with Osama on WhatsApp");
   a.innerHTML =
     '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>' +
-    '<span class="wa-float-label">' + (ar ? "اطلب عرض سعر" : "Request a quote") + "</span>";
+    '<span class="wa-float-label">' + (ar ? "ناقش مشروعك" : "Discuss your project") + "</span>";
   document.body.appendChild(a);
 })();

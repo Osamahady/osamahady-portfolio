@@ -1861,11 +1861,14 @@ html[lang="ar"] .pg-contact-card b{line-height:1.8}
 .wa-float:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
 .wa-float svg{width:26px;height:26px;fill:var(--ink);flex:0 0 auto}
 @media (max-width:640px){
-  .wa-float{inset-inline-end:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));padding:13px}
-  [dir="rtl"] .wa-float{padding:13px}
-  .wa-float-label{display:none}
-  .wa-float svg{width:28px;height:28px}
+  .wa-float{inset-inline-end:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));padding:11px 16px 11px 12px;font-size:13.5px}
+  [dir="rtl"] .wa-float{padding:11px 12px 11px 16px}
+  .wa-float svg{width:24px;height:24px}
   .hero-promise{font-size:14.5px}
   footer{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 }
 @media (prefers-reduced-motion:reduce){.wa-float{transition:none}}
+
+/* brief-adjust: show-all projects */
+.show-all-wrap{text-align:center;margin-top:34px}
+.show-all-btn{cursor:pointer;font:inherit}
