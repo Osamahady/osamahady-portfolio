@@ -1,0 +1,24 @@
+name: Publish conversion bundles
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack bundles and clean up
+        run: |
+          unzip -o phase1-publish.zip
+          unzip -o phase2-publish-bundle.zip
+          rm -f phase1-publish.zip phase2-publish-bundle.zip README.md .github/workflows/publish-conversion.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Publish Phase1+Phase2 conversion bundles"
+          git push
