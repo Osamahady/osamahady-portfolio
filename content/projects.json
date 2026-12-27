@@ -431,98 +431,6 @@
       "cover_card": "/assets/mynd-brand-identity-logo-design-osama-hady-560.webp"
     },
     {
-      "slug": "soho-bites",
-      "visible": true,
-      "title_ar": "SOHO BITES — سوشيال ميديا مطعم",
-      "title_en": "SOHO BITES — Restaurant Social Media",
-      "category": "social",
-      "cover": "/assets/soho-bites-restaurant-social-media-design-osama-hady.webp",
-      "gallery": [
-        {
-          "image": "/assets/soho-bites-restaurant-social-media-design-gallery-02-osama-hady.webp",
-          "w": 1200,
-          "h": 675
-        },
-        {
-          "image": "/assets/soho-bites-restaurant-social-media-design-gallery-03-osama-hady.webp",
-          "w": 1200,
-          "h": 840
-        },
-        {
-          "image": "/assets/soho-bites-restaurant-social-media-design-gallery-04-osama-hady.webp",
-          "w": 1200,
-          "h": 675
-        },
-        {
-          "image": "/assets/soho-bites-restaurant-social-media-design-gallery-05-osama-hady.webp",
-          "w": 1200,
-          "h": 675
-        },
-        {
-          "image": "/assets/soho-bites-restaurant-social-media-design-gallery-06-osama-hady.webp",
-          "w": 1200,
-          "h": 675
-        },
-        {
-          "image": "/assets/soho-bites-restaurant-social-media-design-gallery-07-osama-hady.webp",
-          "w": 1200,
-          "h": 1113
-        },
-        {
-          "image": "/assets/soho-bites-restaurant-social-media-design-gallery-08-osama-hady.webp",
-          "w": 1200,
-          "h": 1113
-        },
-        {
-          "image": "/assets/soho-bites-restaurant-social-media-design-gallery-09-osama-hady.webp",
-          "w": 1200,
-          "h": 1113
-        },
-        {
-          "image": "/assets/soho-bites-restaurant-social-media-design-gallery-10-osama-hady.webp",
-          "w": 1200,
-          "h": 1113
-        },
-        {
-          "image": "/assets/soho-bites-restaurant-social-media-design-gallery-11-osama-hady.webp",
-          "w": 1200,
-          "h": 1113
-        }
-      ],
-      "desc_ar": "بوستات أكل وعروض ترويجية وكاروسيل تفاعلي، بتخطيط عربي وعناوين إنجليزية تعكس شخصية البراند المرحة.",
-      "desc_en": "Food-focused posts, promotional offers and carousel sets. Arabic-led layouts with English headlines bring the brand's playful personality to the feed.",
-      "behance": "https://www.behance.net/gallery/258827855/SOHO-BITES-Restaurant-Social-Media-Design",
-      "alt_ar": "تصميم سوشيال ميديا مطعم وإعلانات أكل SOHO BITES من أسامة هادي مصمم جرافيك",
-      "alt_en": "SOHO BITES restaurant social media design and food advertising by Osama Hady, graphic designer",
-      "w": 808,
-      "h": 632,
-      "chip_ar": "سوشيال ميديا",
-      "chip_en": "Social Media",
-      "tags_ar": [
-        "سوشيال ميديا",
-        "إعلانات أكل",
-        "كاروسيل",
-        "لغة بصرية"
-      ],
-      "tags_en": [
-        "Social Media",
-        "Food Advertising",
-        "Carousels",
-        "Visual Language"
-      ],
-      "long_ar": [
-        "مجموعة تصميمات سوشيال ميديا لمطعم SOHO BITES: بوستات أكل، عروض ترويجية، محتوى تفاعلي، وكاروسيل.",
-        "المشروع بيبني اللغة البصرية من المود بورد لحد البوستات النهائية — أزرق وأصفر جريئين، وتخطيط عربي بعناوين إنجليزية — بيقدّم شخصية البراند المرحة في الفييد."
-      ],
-      "long_en": [
-        "A collection of social media designs for SOHO BITES, a casual dining destination: food-focused posts, promotional offers, engagement content and carousel sets.",
-        "The project builds the visual language from mood board to final posts — bold blue and yellow, Arabic-led layouts with English headlines — bringing the brand's playful personality to the feed."
-      ],
-      "detail_alt_ar": "تصميم سوشيال ميديا مطعم وإعلانات أكل SOHO BITES",
-      "detail_alt_en": "SOHO BITES restaurant social media design and food advertising",
-      "cover_card": "/assets/soho-bites-restaurant-social-media-design-osama-hady-560.webp"
-    },
-    {
       "slug": "arabic-logo-collection",
       "visible": true,
       "title_ar": "مجموعة لوجوهات عربي — LogoJulio 2026",
@@ -633,6 +541,98 @@
       "detail_alt_ar": "مجموعة تصميم لوجو عربي LogoJulio 2026، شعارات تيبوجرافي عربي",
       "detail_alt_en": "Arabic logo design collection LogoJulio 2026, Arabic typography logos",
       "cover_card": "/assets/arabic-logo-design-collection-logojulio-2026-osama-hady-560.webp"
+    },
+    {
+      "slug": "soho-bites",
+      "visible": true,
+      "title_ar": "SOHO BITES — سوشيال ميديا مطعم",
+      "title_en": "SOHO BITES — Restaurant Social Media",
+      "category": "social",
+      "cover": "/assets/soho-bites-restaurant-social-media-design-osama-hady.webp",
+      "gallery": [
+        {
+          "image": "/assets/soho-bites-restaurant-social-media-design-gallery-02-osama-hady.webp",
+          "w": 1200,
+          "h": 675
+        },
+        {
+          "image": "/assets/soho-bites-restaurant-social-media-design-gallery-03-osama-hady.webp",
+          "w": 1200,
+          "h": 840
+        },
+        {
+          "image": "/assets/soho-bites-restaurant-social-media-design-gallery-04-osama-hady.webp",
+          "w": 1200,
+          "h": 675
+        },
+        {
+          "image": "/assets/soho-bites-restaurant-social-media-design-gallery-05-osama-hady.webp",
+          "w": 1200,
+          "h": 675
+        },
+        {
+          "image": "/assets/soho-bites-restaurant-social-media-design-gallery-06-osama-hady.webp",
+          "w": 1200,
+          "h": 675
+        },
+        {
+          "image": "/assets/soho-bites-restaurant-social-media-design-gallery-07-osama-hady.webp",
+          "w": 1200,
+          "h": 1113
+        },
+        {
+          "image": "/assets/soho-bites-restaurant-social-media-design-gallery-08-osama-hady.webp",
+          "w": 1200,
+          "h": 1113
+        },
+        {
+          "image": "/assets/soho-bites-restaurant-social-media-design-gallery-09-osama-hady.webp",
+          "w": 1200,
+          "h": 1113
+        },
+        {
+          "image": "/assets/soho-bites-restaurant-social-media-design-gallery-10-osama-hady.webp",
+          "w": 1200,
+          "h": 1113
+        },
+        {
+          "image": "/assets/soho-bites-restaurant-social-media-design-gallery-11-osama-hady.webp",
+          "w": 1200,
+          "h": 1113
+        }
+      ],
+      "desc_ar": "بوستات أكل وعروض ترويجية وكاروسيل تفاعلي، بتخطيط عربي وعناوين إنجليزية تعكس شخصية البراند المرحة.",
+      "desc_en": "Food-focused posts, promotional offers and carousel sets. Arabic-led layouts with English headlines bring the brand's playful personality to the feed.",
+      "behance": "https://www.behance.net/gallery/258827855/SOHO-BITES-Restaurant-Social-Media-Design",
+      "alt_ar": "تصميم سوشيال ميديا مطعم وإعلانات أكل SOHO BITES من أسامة هادي مصمم جرافيك",
+      "alt_en": "SOHO BITES restaurant social media design and food advertising by Osama Hady, graphic designer",
+      "w": 808,
+      "h": 632,
+      "chip_ar": "سوشيال ميديا",
+      "chip_en": "Social Media",
+      "tags_ar": [
+        "سوشيال ميديا",
+        "إعلانات أكل",
+        "كاروسيل",
+        "لغة بصرية"
+      ],
+      "tags_en": [
+        "Social Media",
+        "Food Advertising",
+        "Carousels",
+        "Visual Language"
+      ],
+      "long_ar": [
+        "مجموعة تصميمات سوشيال ميديا لمطعم SOHO BITES: بوستات أكل، عروض ترويجية، محتوى تفاعلي، وكاروسيل.",
+        "المشروع بيبني اللغة البصرية من المود بورد لحد البوستات النهائية — أزرق وأصفر جريئين، وتخطيط عربي بعناوين إنجليزية — بيقدّم شخصية البراند المرحة في الفييد."
+      ],
+      "long_en": [
+        "A collection of social media designs for SOHO BITES, a casual dining destination: food-focused posts, promotional offers, engagement content and carousel sets.",
+        "The project builds the visual language from mood board to final posts — bold blue and yellow, Arabic-led layouts with English headlines — bringing the brand's playful personality to the feed."
+      ],
+      "detail_alt_ar": "تصميم سوشيال ميديا مطعم وإعلانات أكل SOHO BITES",
+      "detail_alt_en": "SOHO BITES restaurant social media design and food advertising",
+      "cover_card": "/assets/soho-bites-restaurant-social-media-design-osama-hady-560.webp"
     },
     {
       "slug": "2go-travel",
