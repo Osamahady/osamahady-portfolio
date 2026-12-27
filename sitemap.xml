@@ -400,4 +400,20 @@
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
+  <url>
+    <loc>https://osamahady.pages.dev/work/qalb-el-sham/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://osamahady.pages.dev/work/qalb-el-sham/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://osamahady.pages.dev/ar/work/qalb-el-sham/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://osamahady.pages.dev/work/qalb-el-sham/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://osamahady.pages.dev/ar/work/qalb-el-sham/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://osamahady.pages.dev/work/qalb-el-sham/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://osamahady.pages.dev/ar/work/qalb-el-sham/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://osamahady.pages.dev/work/qalb-el-sham/"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>
