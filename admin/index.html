@@ -18,7 +18,13 @@ label{font-weight:700;display:block}input,select,textarea{width:100%;margin-top:
 .full{grid-column:1/-1}.hint{font-size:13px;color:#556;font-weight:400}
 #status{white-space:pre-wrap;line-height:1.9;margin-top:16px;font-weight:700}
 .proj{background:#FFF8E7;color:#101C36;border-radius:18px;padding:16px;display:flex;gap:14px;align-items:center}
-.proj img{width:92px;height:70px;object-fit:cover;border-radius:12px}.proj button{margin-inline-start:auto;background:#ffe1e1;border:0;border-radius:999px;padding:9px 14px;font:inherit;cursor:pointer}
+.proj img{width:92px;height:70px;object-fit:cover;border-radius:12px}.proj{align-items:flex-start}.proj .meta{flex:1;min-width:0}.proj .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.proj button{background:#E8EDFF;border:0;border-radius:999px;padding:8px 13px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.proj button.del{background:#ffe1e1}.proj button:disabled{opacity:.4;cursor:default}
+.proj.hidden-proj{opacity:.55;filter:grayscale(.6)}
+.badge{display:inline-block;background:#DAFF79;color:#101C36;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:900}
+.badge.off{background:#101C36;color:#FFF8E7}
+#listStatus{font-weight:700;margin:0 0 14px;line-height:1.9}
 @media(max-width:700px){form{grid-template-columns:1fr}}
 </style></head><body><div class="wrap" id="gate" style="text-align:center;padding-top:18vh">
 <div class="logo" style="display:inline-block">OH</div>
@@ -49,7 +55,9 @@ label{font-weight:700;display:block}input,select,textarea{width:100%;margin-top:
 <div class="full"><button class="btn" id="submit">انشر المشروع على الموقع</button><div id="status"></div></div>
 </form></section>
 
-<section><h2>مشاريع رفعتها من الداشبورد</h2><div class="grid" id="list"><p>سجل دخول عشان تشوفها وتديرها.</p></div></section>
+<section><h2>كل المشاريع</h2>
+<p class="sub">كل مشاريع الموقع هنا بالترتيب اللي بتظهر بيه. اخفي أي مشروع أو اظهره، حرّكه فوق وتحت، أو احذفه خالص من الموقع. أي تغيير بيتحفظ على طول وبيبان في الموقع بعد حوالي دقيقة.</p>
+<p id="listStatus">سجل دخول عشان تشوفها وتديرها.</p><div class="grid" id="list"></div></section>
 </div>
 <script>
 const REPO='Osamahady/osamahady-portfolio';
@@ -80,16 +88,36 @@ async function getProjects(){
 async function saveProjects(data,sha,msg){
  await api('/contents/content/projects.json',{method:'PUT',body:JSON.stringify({message:msg,content:b64str(JSON.stringify(data,null,2)),sha,branch:'main'})});
 }
-async function render(){
- const {data,sha}=await getProjects();const list=$('#list');list.innerHTML='';
- if(!data.projects.length){list.innerHTML='<p>لسه ما رفعتش مشاريع من الداشبورد.</p>';return}
+function listStatus(t){$('#listStatus').textContent=t}
+async function mutate(fn,msg){
+ listStatus('بحفظ...');
+ try{
+  const cur=await getProjects();
+  fn(cur.data.projects);
+  await saveProjects(cur.data,cur.sha,msg);
+  listStatus('✅ اتحفظ، هيبان في الموقع بعد حوالي دقيقة.');
+  await render(true);
+ }catch(e){listStatus('❌ حصلت مشكلة: '+e.message);render(true)}
+}
+async function render(keepStatus){
+ const {data}=await getProjects();const list=$('#list');list.innerHTML='';
+ const visible=data.projects.filter(p=>p.visible!==false).length;
+ if(!keepStatus)listStatus(data.projects.length+' مشروع في الداشبورد، '+visible+' ظاهرين في الموقع'+(data.projects.length-visible?' و'+(data.projects.length-visible)+' مخفيين.':'.'));
+ if(!data.projects.length){list.innerHTML='<p>مفيش مشاريع لسه.</p>';return}
  data.projects.forEach((p,i)=>{
-  const d=document.createElement('div');d.className='proj';
-  d.innerHTML='<img src="'+p.cover+'"><div><b></b><br><small></small></div>';
-  d.querySelector('b').textContent=p.title_ar||p.title_en;d.querySelector('small').textContent=p.category;
-  const del=document.createElement('button');del.textContent='حذف';
-  del.onclick=async()=>{if(!confirm('تحذف المشروع ده من الموقع؟'))return;const cur=await getProjects();cur.data.projects.splice(i,1);await saveProjects(cur.data,cur.sha,'Remove dashboard project');render()};
-  d.appendChild(del);list.appendChild(d);
+  const hidden=p.visible===false;
+  const d=document.createElement('div');d.className='proj'+(hidden?' hidden-proj':'');
+  d.innerHTML='<img alt=""><div class="meta"><b></b><br><small></small> <span class="badge'+(hidden?' off':'')+'">'+(hidden?'مخفي':'ظاهر')+'</span><div class="acts"></div></div>';
+  d.querySelector('img').src=p.cover_card||p.cover;
+  d.querySelector('b').textContent=(i+1)+'. '+(p.title_ar||p.title_en);
+  d.querySelector('small').textContent=p.category;
+  const acts=d.querySelector('.acts');
+  const mk=(label,fn,cls,dis)=>{const b=document.createElement('button');b.type='button';b.textContent=label;if(cls)b.className=cls;b.disabled=!!dis;b.onclick=fn;acts.appendChild(b);return b};
+  mk(hidden?'إظهار':'إخفاء',()=>mutate(ps=>{ps[i].visible=hidden?true:false},(hidden?'Show project: ':'Hide project: ')+(p.title_en||p.title_ar)));
+  mk('↑ فوق',()=>mutate(ps=>{[ps[i-1],ps[i]]=[ps[i],ps[i-1]]},'Move project up: '+(p.title_en||p.title_ar)),'',i===0);
+  mk('↓ تحت',()=>mutate(ps=>{[ps[i+1],ps[i]]=[ps[i],ps[i+1]]},'Move project down: '+(p.title_en||p.title_ar)),'',i===data.projects.length-1);
+  mk('حذف',()=>{if(confirm('تحذف «'+(p.title_ar||p.title_en)+'» من الموقع خالص؟ المشروع هيختفي من الصفحة الرئيسية ومش هيظهر تاني إلا لو رفعته من جديد.'))mutate(ps=>{ps.splice(i,1)},'Remove project: '+(p.title_en||p.title_ar))},'del');
+  list.appendChild(d);
  });
 }
 async function show(){
@@ -111,7 +139,7 @@ $('#form').onsubmit=async e=>{
   for(let i=0;i<files.length;i++){status('برفع صورة '+(i+1)+' من '+files.length+'...');gallery.push({image:await upload(files[i])})}
   status('بنشر المشروع...');
   const {data,sha}=await getProjects();
-  data.projects.unshift({title_ar:fd.get('title_ar'),title_en:fd.get('title_en'),category:fd.get('category'),cover,gallery,desc_ar:fd.get('desc_ar'),desc_en:fd.get('desc_en'),behance:fd.get('behance')});
+  data.projects.unshift({slug:String(fd.get('title_en')||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,60)||('project-'+Date.now()),visible:true,title_ar:fd.get('title_ar'),title_en:fd.get('title_en'),category:fd.get('category'),cover,gallery,desc_ar:fd.get('desc_ar'),desc_en:fd.get('desc_en'),behance:fd.get('behance')});
   await saveProjects(data,sha,'Add project: '+fd.get('title_en'));
   status('✅ اتنشر! هيظهر في الموقع بعد حوالي دقيقة.');e.target.reset();render();
  }catch(err){status('❌ حصلت مشكلة: '+err.message)}
