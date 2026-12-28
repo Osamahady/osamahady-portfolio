@@ -1136,7 +1136,7 @@
     },
     {
       "slug": "zaz-burger",
-      "visible": false,
+      "visible": true,
       "title_ar": "ZAZ Burger — سوشيال ميديا مطعم",
       "title_en": "ZAZ Burger — Restaurant Social Media",
       "category": "social",
