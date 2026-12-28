@@ -870,7 +870,7 @@ var TOOL_ICONS = [
 ];
 var lang = (window.PAGE_LANG === "ar" || /^\/ar(\/|$)/.test(location.pathname)) ? "ar" : "en";
 var filter = "all", openSvc = 0, gridKey = "";
-var SELECTED = ["mahashi","mynd","soho-bites","zaz-burger","mynd-beyond-the-website","egyptian-food-in-uae-social-media-campaign"];
+var SELECTED = ["mahashi","hesham-rayan-furniture-brand-identity","soho-bites","2go-travel","mynd","ahmed-mowafi"];
 var SECTOR = {"mahashi":"restaurants","soho-bites":"restaurants","zaz-burger":"restaurants","egyptian-food-in-uae-social-media-campaign":"restaurants","best-of-markets-supermarket-social-media":"restaurants","mynd":"startups","mynd-beyond-the-website":"startups","hesham-rayan-furniture-brand-identity":"startups","orman-garden-visual-identity":"startups","arabic-logo-collection":"startups"};
 var showAllWork = false;
 function sectorOf(slug){ return SECTOR[slug] || "other"; }
