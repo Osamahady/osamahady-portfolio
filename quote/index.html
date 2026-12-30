@@ -87,7 +87,7 @@
 <div class="cv2-field" id="cv2NameField"><label for="cv2Name">Your name <span class="cv2-req">*</span></label><input id="cv2Name" name="name" type="text" autocomplete="name" required placeholder="e.g. Ahmed Mohamed"><span class="cv2-err">Please enter your name.</span></div>
 <div class="cv2-field"><label for="cv2Project">Project / brand name</label><input id="cv2Project" name="project" type="text" autocomplete="organization" placeholder="e.g. Café name, restaurant, startup…"></div>
 <div class="cv2-field"><label for="cv2Details">Project details</label><textarea id="cv2Details" name="details" placeholder="What do you need? Logo, identity, menu, social media… Tell me about the brand and what you are aiming for."></textarea></div>
-<div class="cv2-field" id="cv2PhoneField"><label for="cv2Phone">Contact number (WhatsApp) <span class="cv2-req">*</span></label><input id="cv2Phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" dir="ltr" required placeholder="+20 … / +966 …"><span class="cv2-err">Please enter a valid contact number.</span></div>
+<div class="cv2-field" id="cv2PhoneField"><label for="cv2Phone">Contact number (WhatsApp) <span class="cv2-req">*</span></label><input id="cv2Phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" dir="ltr" required placeholder="+20 … / +966 …"><span class="cv2-err">Enter a contact number with 7 to 15 digits.</span></div>
 <button class="cv2-submit" type="submit">Send via WhatsApp →</button>
 <p class="cv2-form-note">No prices are fixed in advance — the quote depends on your project. Sending opens WhatsApp; nothing is stored on this site.</p>
 </form>
@@ -103,8 +103,33 @@
   var LABELS={"essential-identity":"Essential Identity","restaurants-cafes-complete":"Restaurants & Cafés Complete","startup-branding":"Startup Branding"};
   var sel=document.getElementById("cv2Package"), chip=document.getElementById("cv2Selected");
   var q=new URLSearchParams(location.search);
-  var pre=q.get("package")||q.get("project")||"";
-  if(pre && LABELS[pre]) sel.value=pre;
+  var projects={
+    "ahmed-mowafi": "Ahmed Mowafi — History",
+    "biology-simplified": "Biology Simplified — Social Media & Key Visuals",
+    "mahashi": "Mahashi — Food Advertising & Social Media",
+    "khaloud-el-sheikh": "Khaloud El Sheikh — Education Social Media",
+    "mynd": "MYND® — Brand Identity & Logo Design",
+    "hesham-rayan-furniture-brand-identity": "Hesham Rayan — Furniture Brand Identity",
+    "arabic-logo-collection": "Arabic Logo Collection — LogoJulio 2026",
+    "soho-bites": "SOHO BITES — Restaurant Social Media",
+    "2go-travel": "2GO Travel — Social Media & Website",
+    "al-hamli-partners": "Al Hamli & Partners — Corporate Social Media",
+    "school-advertising": "School Advertising — Social Media & Billboard",
+    "infographic": "Infographic Design — Arabic Visual Stories",
+    "mynd-beyond-the-website": "MYND — Beyond the Website",
+    "egyptian-food-in-uae-social-media-campaign": "Egyptian Food in UAE — Social Media Campaign",
+    "zaz-burger": "ZAZ Burger — Restaurant Social Media",
+    "best-of-markets-supermarket-social-media": "Best of Markets — Supermarket Social Media",
+    "alexandria-city-infographic": "Alexandria — City Infographic",
+    "zenoa-social-media-campaign": "Zenoa — Social Media Campaign",
+    "first-line-social-media-campaign": "First Line — Social Media Campaign",
+    "clas-man-barbershop-social-media": "Clas Man — Barbershop Social Media",
+    "travel-umrah-offers-social-media-designs": "Travel, Umrah & Offers — Social Media Designs",
+    "orman-garden-visual-identity": "Orman Garden — Visual Identity"
+  };
+  var ref=q.get("project"), pre=q.get("package");
+  var source=Object.hasOwn(projects,ref) ? projects[ref] : "";
+  if(pre && Object.hasOwn(LABELS,pre)) sel.value=pre;
   function showChip(){
     if(sel.value && LABELS[sel.value]){ chip.textContent="Selected package: "+LABELS[sel.value]; chip.classList.add("on"); }
     else chip.classList.remove("on");
@@ -114,12 +139,19 @@
   document.getElementById("cv2QuoteForm").addEventListener("submit",function(e){
     e.preventDefault();
     var name=val("cv2Name"), phone=val("cv2Phone");
-    var nameOk=name.length>0, phoneOk=/^[+()\d][\d\s()+-]{6,}$/.test(phone);
+    phone=phone.replace(/[\u0660-\u0669\u06f0-\u06f9]/g,function(d){
+      return String(d.charCodeAt(0) & 15);
+    }).replace(/[\u200e\u200f\u061c]/g,"").trim();
+    var digits=phone.replace(/\D/g,"");
+    var nameOk=name.length>0;
+    var phoneOk=/^\+?[\d\s()-]+$/.test(phone) && /^[0-9]{7,15}$/.test(digits) && /[1-9]/.test(digits);
+    phone=(phone.startsWith("+")?"+":"")+digits;
     document.getElementById("cv2NameField").classList.toggle("invalid",!nameOk);
     document.getElementById("cv2PhoneField").classList.toggle("invalid",!phoneOk);
     if(!nameOk){ document.getElementById("cv2Name").focus(); return; }
     if(!phoneOk){ document.getElementById("cv2Phone").focus(); return; }
     var lines=["Hi Osama, I'd like to request a quote."];
+    if(source) lines.push("Portfolio reference: "+source);
     if(sel.value && LABELS[sel.value]) lines.push("Package: "+LABELS[sel.value]);
     lines.push("Name: "+name);
     if(val("cv2Project")) lines.push("Project: "+val("cv2Project"));

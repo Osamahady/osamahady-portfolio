@@ -87,7 +87,7 @@
 <div class="cv2-field" id="cv2NameField"><label for="cv2Name">اسمك <span class="cv2-req">*</span></label><input id="cv2Name" name="name" type="text" autocomplete="name" required placeholder="مثال: أحمد محمد"><span class="cv2-err">من فضلك اكتب اسمك.</span></div>
 <div class="cv2-field"><label for="cv2Project">اسم المشروع / البراند</label><input id="cv2Project" name="project" type="text" autocomplete="organization" placeholder="مثال: اسم الكافيه أو المطعم أو البراند الناشئ…"></div>
 <div class="cv2-field"><label for="cv2Details">تفاصيل المشروع</label><textarea id="cv2Details" name="details" placeholder="محتاج إيه؟ لوجو، هوية، منيو، سوشيال ميديا… احكيلي عن البراند وهدفك منه."></textarea></div>
-<div class="cv2-field" id="cv2PhoneField"><label for="cv2Phone">رقم التواصل (واتساب) <span class="cv2-req">*</span></label><input id="cv2Phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" dir="ltr" required placeholder="+20 … / +966 …"><span class="cv2-err">من فضلك اكتب رقم تواصل صحيح.</span></div>
+<div class="cv2-field" id="cv2PhoneField"><label for="cv2Phone">رقم التواصل (واتساب) <span class="cv2-req">*</span></label><input id="cv2Phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" dir="ltr" required placeholder="+20 … / +966 …"><span class="cv2-err">اكتب رقم تواصل صحيح من ٧ لـ ١٥ رقم.</span></div>
 <button class="cv2-submit" type="submit">ابعت على واتساب ←</button>
 <p class="cv2-form-note">مفيش أسعار ثابتة مسبقًا — عرض السعر حسب مشروعك. الإرسال بيفتح واتساب، ومفيش أي بيانات بتتخزن على الموقع.</p>
 </form>
@@ -103,8 +103,33 @@
   var LABELS={"essential-identity":"الهوية الأساسية","restaurants-cafes-complete":"المطاعم والكافيهات — المتكاملة","startup-branding":"هوية البراندات الناشئة"};
   var sel=document.getElementById("cv2Package"), chip=document.getElementById("cv2Selected");
   var q=new URLSearchParams(location.search);
-  var pre=q.get("package")||q.get("project")||"";
-  if(pre && LABELS[pre]) sel.value=pre;
+  var projects={
+    "ahmed-mowafi": "أحمد موافي — في التاريخ",
+    "biology-simplified": "Biology Simplified — سوشيال ميديا وكي فيجوال",
+    "mahashi": "Mahashi — إعلانات أكل وسوشيال ميديا",
+    "khaloud-el-sheikh": "Khaloud El Sheikh — سوشيال ميديا تعليمية",
+    "mynd": "MYND® — هوية بصرية ولوجو",
+    "hesham-rayan-furniture-brand-identity": "هشام ريان — هوية بصرية للأثاث",
+    "arabic-logo-collection": "مجموعة لوجوهات عربي — LogoJulio 2026",
+    "soho-bites": "SOHO BITES — سوشيال ميديا مطعم",
+    "2go-travel": "2GO Travel — سوشيال ميديا وويب",
+    "al-hamli-partners": "Al Hamli & Partners — سوشيال ميديا شركات",
+    "school-advertising": "School Advertising — سوشيال ميديا وبيلبورد",
+    "infographic": "تصميم إنفوجرافيك — حكايات بصرية بالعربي",
+    "mynd-beyond-the-website": "MYND — أبعد من مجرد موقع",
+    "egyptian-food-in-uae-social-media-campaign": "أكل مصري في الإمارات — حملة سوشيال ميديا",
+    "zaz-burger": "ZAZ Burger — سوشيال ميديا مطعم",
+    "best-of-markets-supermarket-social-media": "بيست أوف ماركتس — سوشيال ميديا سوبر ماركت",
+    "alexandria-city-infographic": "إسكندرية — إنفوجرافيك مدينة",
+    "zenoa-social-media-campaign": "زينوا — حملة سوشيال ميديا",
+    "first-line-social-media-campaign": "فيرست لاين — حملة سوشيال ميديا",
+    "clas-man-barbershop-social-media": "كلاس مان — سوشيال ميديا حلاقة رجالي",
+    "travel-umrah-offers-social-media-designs": "سفر وعمرة وعروض — تصميمات سوشيال ميديا",
+    "orman-garden-visual-identity": "حديقة الأورمان — هوية بصرية"
+  };
+  var ref=q.get("project"), pre=q.get("package");
+  var source=Object.hasOwn(projects,ref) ? projects[ref] : "";
+  if(pre && Object.hasOwn(LABELS,pre)) sel.value=pre;
   function showChip(){
     if(sel.value && LABELS[sel.value]){ chip.textContent="الباقة المختارة: "+LABELS[sel.value]; chip.classList.add("on"); }
     else chip.classList.remove("on");
@@ -114,12 +139,19 @@
   document.getElementById("cv2QuoteForm").addEventListener("submit",function(e){
     e.preventDefault();
     var name=val("cv2Name"), phone=val("cv2Phone");
-    var nameOk=name.length>0, phoneOk=/^[+()\d][\d\s()+-]{6,}$/.test(phone);
+    phone=phone.replace(/[\u0660-\u0669\u06f0-\u06f9]/g,function(d){
+      return String(d.charCodeAt(0) & 15);
+    }).replace(/[\u200e\u200f\u061c]/g,"").trim();
+    var digits=phone.replace(/\D/g,"");
+    var nameOk=name.length>0;
+    var phoneOk=/^\+?[\d\s()-]+$/.test(phone) && /^[0-9]{7,15}$/.test(digits) && /[1-9]/.test(digits);
+    phone=(phone.startsWith("+")?"+":"")+digits;
     document.getElementById("cv2NameField").classList.toggle("invalid",!nameOk);
     document.getElementById("cv2PhoneField").classList.toggle("invalid",!phoneOk);
     if(!nameOk){ document.getElementById("cv2Name").focus(); return; }
     if(!phoneOk){ document.getElementById("cv2Phone").focus(); return; }
     var lines=["أهلًا أسامة، عايز أطلب عرض سعر."];
+    if(source) lines.push("العمل اللي شفته: "+source);
     if(sel.value && LABELS[sel.value]) lines.push("الباقة: "+LABELS[sel.value]);
     lines.push("الاسم: "+name);
     if(val("cv2Project")) lines.push("المشروع: "+val("cv2Project"));
